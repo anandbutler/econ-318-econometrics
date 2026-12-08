@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyeball OLS — Econometrics Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* DESIGN: lab notebook on graph paper. Ink navy for the student's line,
+     vermilion for error (residual squares), teal-green for the "truth" (OLS). */
+  :root{
+    --paper:#f5f0e4; --card:#fffdf7; --ink:#1b2a41; --soft:#55637a; --rule:#dcd3bd;
+    --resid:#d9482b; --ols:#1f7a6d; --gold:#e0a526;
+    --display:'Fraunces',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{
+    margin:0; color:var(--ink); font-family:var(--sans); line-height:1.5;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(27,42,65,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(27,42,65,.06) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--resid);margin:0 0 10px}
+  h1{font:700 clamp(40px,7vw,68px)/1 var(--display);margin:0 0 12px;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--ols);font-weight:400}
+  .lede{max-width:62ch;font-size:18px;color:var(--soft);margin:0 0 28px}
+  h2{font:700 20px/1.2 var(--display);margin:0}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
+  .col{display:grid;gap:20px}
+  @media(max-width:920px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:18px 20px;
+        box-shadow:5px 5px 0 rgba(27,42,65,.9)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{font:400 12px var(--mono);color:var(--soft);border:1px dashed var(--soft);padding:2px 8px;border-radius:99px}
+  .note{color:var(--soft);font-size:14px;margin:0 0 8px}
+
+  svg{display:block;width:100%;height:auto}
+  svg text{font-family:var(--mono);font-size:12px;fill:var(--soft)}
+  svg .axis-title{font-size:13px;fill:var(--ink);font-weight:500}
+  .gridline{stroke:var(--rule);stroke-width:1}
+  .axisline{stroke:var(--ink);stroke-width:1.5}
+  .sq{fill:rgba(217,72,43,.13);stroke:var(--resid);stroke-width:1}
+  .rl{stroke:var(--resid);stroke-width:1.5}
+  .pt{fill:var(--ink);stroke:var(--card);stroke-width:2}
+  .yours{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+  .olsline{stroke:var(--ols);stroke-width:3.5;stroke-linecap:round}
+  .curve{fill:none;stroke:var(--ink);stroke-width:2.5}
+  .tangent{stroke:var(--resid);stroke-width:2.5}
+  .cross{stroke:var(--ols);stroke-width:2.5}
+
+  .toggles{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+  .toggles label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--resid);width:16px;height:16px}
+
+  /* Controls */
+  .ctrl{margin-bottom:18px}
+  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+  .ctrl output{font:500 18px var(--mono);color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:4px 0 0;cursor:pointer}
+  .eqn{font:500 17px var(--mono);background:var(--paper);border-left:4px solid var(--ink);padding:8px 12px;margin:0}
+
+  /* Scoreboard */
+  .big{font:700 44px/1 var(--display);margin:2px 0 2px;letter-spacing:-.02em}
+  .sub{font:400 13px var(--mono);color:var(--soft);margin:0 0 12px}
+  .gauge{height:14px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper)}
+  .gauge>div{height:100%;width:0;background:linear-gradient(90deg,var(--resid),var(--gold) 60%,var(--ols));transition:width .15s}
+  .gauge-lab{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--soft);margin:4px 0 12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font:500 12px var(--mono);padding:3px 10px;border:1.5px solid var(--rule);color:var(--soft);border-radius:99px;transition:all .2s}
+  .chip.on{background:var(--ols);border-color:var(--ols);color:#fff}
+  .msg{font-size:15px;margin:0;min-height:2.9em}
+  .mini{display:flex;justify-content:space-between;font:400 13px var(--mono);color:var(--soft);border-top:1px dashed var(--rule);padding-top:8px;margin-top:10px}
+
+  button{font:600 15px var(--sans);cursor:pointer;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+         padding:9px 14px;border-radius:4px;transition:transform .08s,background .15s}
+  button:hover{background:var(--paper)} button:active{transform:translateY(1px)}
+  button.primary{background:var(--ink);color:var(--card)} button.primary:hover{background:#2c4163}
+  button.go{background:var(--ols);border-color:var(--ols);color:#fff} button.go:hover{background:#186357}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  .seg{display:flex}
+  .seg button{border-radius:0;padding:5px 11px;font-size:13px}
+  .seg button:first-child{border-radius:4px 0 0 4px} .seg button:last-child{border-radius:0 4px 4px 0;margin-left:-1.5px}
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+  .deriv{font-size:14px;margin:6px 0 0}
+  .deriv b{font:500 15px var(--mono)}
+  .hint{color:var(--soft);font-size:13px}
+
+  /* Result card */
+  #result{border-color:var(--ols);box-shadow:5px 5px 0 var(--ols)}
+  #result h2{color:var(--ols);margin-bottom:8px}
+  dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0;font-size:14px}
+  dt{color:var(--soft)} dd{margin:0;font-family:var(--mono);font-weight:500;text-align:right}
+  .formula{font:400 13px/1.7 var(--mono);background:var(--paper);padding:10px 12px;border-radius:3px;margin:10px 0;overflow-x:auto}
+  #result ul{padding-left:18px;margin:10px 0;font-size:14px}
+  #result li{margin-bottom:6px}
+  footer{margin-top:28px;font:400 12px var(--mono);color:var(--soft)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Econometrics Lab · Module 3.1</p>
+    <h1>Eyeball <em>OLS</em></h1>
+    <p class="lede">Each red square is one worker's squared residual. Their total area is the <strong>sum of squared residuals (SSR)</strong>. Move the sliders until that total area is as small as you can make it.</p>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: plot + calculus view -->
+    <div class="col">
+      <section class="card" aria-labelledby="h-data">
+        <div class="card-head">
+          <h2 id="h-data">Schooling and wages</h2>
+          <span class="tag" id="tag">Simulated data</span>
+        </div>
+        <svg id="plot" viewBox="0 0 720 520" role="img"
+             aria-label="Scatter plot of hourly wage against years of schooling for 20 simulated workers, with your fitted line and residual squares"></svg>
+        <div class="toggles">
+          <label><input type="checkbox" id="tSq" checked> Show squared residuals</label>
+          <label><input type="checkbox" id="tRes" checked> Show residual lines</label>
+          <span class="hint">Hover a dot for its numbers.</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-slice">
+        <div class="card-head">
+          <h2 id="h-slice">Why “the bottom” is the answer</h2>
+          <div class="seg" role="group" aria-label="Choose parameter to vary">
+            <button id="mSlope" aria-pressed="true">Vary slope</button>
+            <button id="mInt" aria-pressed="false">Vary intercept</button>
+          </div>
+        </div>
+        <p class="note" id="sliceNote"></p>
+        <svg id="slice" viewBox="0 0 380 250" role="img" aria-label="SSR as a function of one parameter, with a tangent line at the current value"></svg>
+        <p class="deriv"><span id="derivName"></span> = <b id="deriv"></b></p>
+        <p class="hint" id="derivMsg"></p>
+      </section>
+    </div>
+
+    <!-- RIGHT: controls, score, reveal -->
+    <div class="col">
+      <section class="card" aria-labelledby="h-ctrl">
+        <div class="card-head"><h2 id="h-ctrl">Your line</h2></div>
+        <div class="ctrl">
+          <label for="s0">Intercept β̂₀ <output id="v0"></output></label>
+          <input type="range" id="s0" min="-40" max="40" step="0.1">
+        </div>
+        <div class="ctrl">
+          <label for="s1">Slope β̂₁ <output id="v1"></output></label>
+          <input type="range" id="s1" min="-1" max="5" step="0.01">
+        </div>
+        <p class="eqn" id="eqn"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-score">
+        <div class="card-head"><h2 id="h-score">Scoreboard</h2></div>
+        <p class="big" id="ssr">—</p>
+        <p class="sub" id="excess">sum of squared residuals</p>
+        <div class="gauge" role="meter" aria-label="Closeness to minimum SSR" aria-valuemin="0" aria-valuemax="100" id="gaugeWrap"><div id="gauge"></div></div>
+        <div class="gauge-lab"><span>cold</span><span>minimum SSR</span></div>
+        <div class="chips" aria-label="Badges">
+          <span class="chip" data-t="25">within 25%</span>
+          <span class="chip" data-t="10">within 10%</span>
+          <span class="chip" data-t="2">within 2%</span>
+          <span class="chip" data-t="0.5">within 0.5%</span>
+        </div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="mini"><span>Σ residuals</span><span id="sumE"></span></div>
+        <div class="mini"><span>Best so far</span><span id="best">—</span></div>
+      </section>
+
+      <div class="btnrow">
+        <button class="go" id="reveal">Reveal OLS line</button>
+        <button id="newSample">New sample</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <section class="card" id="result" hidden aria-live="polite"></section>
+    </div>
+  </div>
+
+  <footer>Data are simulated for teaching. Add <code>?seed=123</code> to the URL to give a whole class the same sample.</footer>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+const fmt = (v,d=2) => {
+  const s = Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  return (v<0 && Number(s.replace(/,/g,''))!==0 ? '−' : '') + s;
+};
+const eq = (b0,b1) => `${fmt(b0)} ${b1<0?'−':'+'} ${fmt(Math.abs(b1))}·x`;
+
+/* seeded RNG so a whole class can share one dataset */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function makeData(seed){
+  const r = mulberry32(seed);
+  const gauss = () => Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+  const pts = [];
+  for(let i=0;i<20;i++){
+    const x = Math.round(9 + r()*11);                       // 9–20 years of schooling
+    const y = Math.max(6, -6 + 2.0*x + 5.5*gauss());        // true line: wage = -6 + 2*educ + noise
+    pts.push({x, y: Math.round(y*10)/10});
+  }
+  return pts;
+}
+
+/* ---------- state ---------- */
+const START = {b0:12, b1:0};
+let seed = parseInt(new URLSearchParams(location.search).get('seed')) || 2026;
+let D = [], M = {};
+const state = {b0:START.b0, b1:START.b1, mode:'slope', revealed:false, best:Infinity, squares:true, lines:true};
+const RANGE = {b0:[-40,40], b1:[-1,5]};
+
+const ssr = (b0,b1) => D.reduce((s,d)=>{const e=d.y-b0-b1*d.x;return s+e*e},0);
+
+function compute(){
+  const n=D.length;
+  const xb=D.reduce((s,d)=>s+d.x,0)/n, yb=D.reduce((s,d)=>s+d.y,0)/n;
+  let Sxx=0,Sxy=0,Sx2=0;
+  D.forEach(d=>{Sxx+=(d.x-xb)**2; Sxy+=(d.x-xb)*(d.y-yb); Sx2+=d.x*d.x;});
+  const b1=Sxy/Sxx, b0=yb-b1*xb;
+  M={n,xb,yb,Sxx,Sxy,Sx2,b0,b1,Smin:ssr(b0,b1),
+     xmin:8,xmax:21,ymin:0,ymax:Math.ceil((Math.max(...D.map(d=>d.y))+3)/10)*10};
+}
+
+/* ---------- main scatter plot ---------- */
+function renderPlot(){
+  const W=720,H=520,ml=58,mr=22,mt=20,mb=56;
+  const sx=x=>ml+(x-M.xmin)/(M.xmax-M.xmin)*(W-ml-mr);
+  const sy=y=>H-mb-(y-M.ymin)/(M.ymax-M.ymin)*(H-mt-mb);
+  let s=`<defs><clipPath id="clip"><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}"/></clipPath></defs>`;
+
+  for(let x=8;x<=20;x+=2) s+=`<line class="gridline" x1="${sx(x)}" x2="${sx(x)}" y1="${mt}" y2="${H-mb}"/><text x="${sx(x)}" y="${H-mb+20}" text-anchor="middle">${x}</text>`;
+  for(let y=0;y<=M.ymax;y+=10) s+=`<line class="gridline" x1="${ml}" x2="${W-mr}" y1="${sy(y)}" y2="${sy(y)}"/><text x="${ml-10}" y="${sy(y)+4}" text-anchor="end">${y}</text>`;
+  s+=`<line class="axisline" x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}"/><line class="axisline" x1="${ml}" x2="${ml}" y1="${mt}" y2="${H-mb}"/>`;
+  s+=`<text class="axis-title" x="${(ml+W-mr)/2}" y="${H-12}" text-anchor="middle">Years of schooling</text>`;
+  s+=`<text class="axis-title" transform="translate(16 ${(mt+H-mb)/2}) rotate(-90)" text-anchor="middle">Hourly wage ($)</text>`;
+
+  let sq='',rl='',pts='';
+  const mid=(M.xmin+M.xmax)/2;
+  D.forEach((d,i)=>{
+    const yh=state.b0+state.b1*d.x, e=d.y-yh;
+    const px=sx(d.x), py=sy(d.y), pyh=sy(yh), L=Math.abs(py-pyh);
+    if(state.squares && L>0.5){
+      const dir = d.x<mid ? 1 : -1;     // squares grow toward the middle of the plot
+      sq+=`<rect class="sq" x="${dir>0?px:px-L}" y="${Math.min(py,pyh)}" width="${L}" height="${L}"/>`;
+    }
+    if(state.lines) rl+=`<line class="rl" x1="${px}" x2="${px}" y1="${py}" y2="${pyh}"/>`;
+    pts+=`<circle class="pt" cx="${px}" cy="${py}" r="5.5"><title>Schooling ${d.x} yrs · wage $${fmt(d.y,1)} · fitted ${fmt(yh,1)} · residual ${fmt(e,1)} · squared ${fmt(e*e,1)}</title></circle>`;
+  });
+  s+=`<g clip-path="url(#clip)">${sq}${rl}`;
+  if(state.revealed){
+    s+=`<line class="olsline" x1="${sx(M.xmin)}" y1="${sy(M.b0+M.b1*M.xmin)}" x2="${sx(M.xmax)}" y2="${sy(M.b0+M.b1*M.xmax)}"/>`;
+  }
+  s+=`<line class="yours" x1="${sx(M.xmin)}" y1="${sy(state.b0+state.b1*M.xmin)}" x2="${sx(M.xmax)}" y2="${sy(state.b0+state.b1*M.xmax)}"/></g>`;
+  if(state.revealed){
+    const cx=sx(M.xb), cy=sy(M.yb);
+    s+=`<g><line class="cross" x1="${cx-9}" x2="${cx+9}" y1="${cy}" y2="${cy}"/><line class="cross" x1="${cx}" x2="${cx}" y1="${cy-9}" y2="${cy+9}"/>
+        <text x="${cx+12}" y="${cy-10}" style="fill:var(--ols);font-weight:500">(x̄, ȳ)</text></g>`;
+  }
+  s+=pts;
+  $('plot').innerHTML=s;
+}
+
+/* ---------- calculus view: SSR as a function of ONE parameter ---------- */
+function renderSlice(){
+  const W=380,H=250,ml=50,mr=14,mt=14,mb=42;
+  const isSlope=state.mode==='slope';
+  const [lo,hi]=isSlope?RANGE.b1:RANGE.b0;
+  const cur=isSlope?state.b1:state.b0;
+  const f=p=>isSlope?ssr(state.b0,p):ssr(p,state.b1);
+  const pStar=isSlope
+    ? D.reduce((s,d)=>s+d.x*(d.y-state.b0),0)/M.Sx2
+    : M.yb-state.b1*M.xb;
+  const Sstar=f(pStar), Scur=f(cur);
+  const ymax=Math.max(Scur*1.25,Sstar*4);
+  const sx=p=>ml+(p-lo)/(hi-lo)*(W-ml-mr);
+  const sy=v=>H-mb-(v/ymax)*(H-mt-mb);
+
+  let s=`<defs><clipPath id="clip2"><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}"/></clipPath></defs>`;
+  [0,.5,1].forEach(t=>{s+=`<line class="gridline" x1="${ml}" x2="${W-mr}" y1="${sy(ymax*t)}" y2="${sy(ymax*t)}"/><text x="${ml-6}" y="${sy(ymax*t)+4}" text-anchor="end">${Math.round(ymax*t).toLocaleString('en-US')}</text>`;});
+  [lo,(lo+hi)/2,hi].forEach(p=>{s+=`<text x="${sx(p)}" y="${H-mb+16}" text-anchor="middle">${fmt(p,isSlope?1:0)}</text>`;});
+  s+=`<line class="axisline" x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}"/><line class="axisline" x1="${ml}" x2="${ml}" y1="${mt}" y2="${H-mb}"/>`;
+  s+=`<text class="axis-title" x="${(ml+W-mr)/2}" y="${H-6}" text-anchor="middle">${isSlope?'slope β̂₁ (intercept held fixed)':'intercept β̂₀ (slope held fixed)'}</text>`;
+  s+=`<text class="axis-title" transform="translate(12 ${(mt+H-mb)/2}) rotate(-90)" text-anchor="middle">SSR</text>`;
+
+  let path='';
+  for(let i=0;i<=120;i++){const p=lo+(hi-lo)*i/120; path+=(i?'L':'M')+sx(p).toFixed(1)+' '+sy(f(p)).toFixed(1);}
+  const d = isSlope ? -2*D.reduce((a,pt)=>a+pt.x*(pt.y-state.b0-state.b1*pt.x),0)
+                    : -2*D.reduce((a,pt)=>a+(pt.y-state.b0-state.b1*pt.x),0);
+  const dl=(hi-lo)*0.16;
+  s+=`<g clip-path="url(#clip2)"><path class="curve" d="${path}"/>
+      <line class="tangent" x1="${sx(cur-dl)}" y1="${sy(Scur-d*dl)}" x2="${sx(cur+dl)}" y2="${sy(Scur+d*dl)}"/></g>`;
+  s+=`<circle cx="${sx(cur)}" cy="${sy(Scur)}" r="6" fill="var(--resid)" stroke="var(--card)" stroke-width="2"/>`;
+  if(state.revealed && pStar>=lo && pStar<=hi){
+    s+=`<circle cx="${sx(pStar)}" cy="${sy(Sstar)}" r="6" fill="var(--ols)" stroke="var(--card)" stroke-width="2"/>
+        <text x="${sx(pStar)}" y="${sy(Sstar)-12}" text-anchor="middle" style="fill:var(--ols);font-weight:500">bottom</text>`;
+  }
+  $('slice').innerHTML=s;
+
+  $('sliceNote').textContent = isSlope
+    ? 'Freeze your intercept and sweep the slope: SSR traces out a parabola. The red dot is your line; the red segment is the tangent.'
+    : 'Freeze your slope and sweep the intercept: SSR is again a parabola. The red dot is your line; the red segment is the tangent.';
+  $('derivName').textContent = isSlope ? '∂SSR/∂β̂₁ = −2·Σ xᵢêᵢ' : '∂SSR/∂β̂₀ = −2·Σ êᵢ';
+  $('deriv').textContent = fmt(d,1);
+  const flat = Math.abs(cur-pStar) < (hi-lo)*0.002;
+  $('derivMsg').textContent = flat
+    ? 'Flat tangent: you are at the bottom of this bowl. The derivative is zero, which is the first-order condition.'
+    : (d<0 ? 'Negative: SSR would fall if you increased this parameter.' : 'Positive: SSR would fall if you decreased this parameter.');
+}
+
+/* ---------- scoreboard ---------- */
+function renderScore(){
+  const S=ssr(state.b0,state.b1);
+  const excess=Math.max(0,(S/M.Smin-1)*100);
+  state.best=Math.min(state.best,excess);
+  $('ssr').textContent=fmt(S,1);
+  $('excess').textContent = excess<0.005 ? 'exactly the minimum' : `+${fmt(excess,excess<10?2:1)}% above the minimum`;
+  const pct=clamp(M.Smin/S*100,0,100);
+  $('gauge').style.width=pct+'%'; $('gaugeWrap').setAttribute('aria-valuenow',Math.round(pct));
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',state.best<=parseFloat(c.dataset.t)));
+  $('best').textContent = isFinite(state.best) ? `+${fmt(state.best,state.best<10?2:1)}%` : '—';
+  const sumE=D.reduce((a,d)=>a+(d.y-state.b0-state.b1*d.x),0);
+  $('sumE').textContent=fmt(sumE,2);
+  $('msg').textContent =
+    excess>200 ? 'Cold. Look at the cloud of dots: which way does it tilt?' :
+    excess>100 ? 'Still far. Does your line sit above or below most dots?' :
+    excess>25  ? 'Warmer. Adjust the slope, then re-center with the intercept. They interact.' :
+    excess>10  ? 'Close. Watch the tangent in the lower chart flatten as you improve.' :
+    excess>2   ? 'Very close. Fine-tune each slider until the tangent is flat in both views.' :
+    excess>0.5 ? 'Nearly there. Can you push into the last badge?' :
+                 'Within rounding of OLS. Now reveal the answer and see why this works.';
+  $('v0').textContent=fmt(state.b0,1); $('v1').textContent=fmt(state.b1,2);
+  $('eqn').textContent='ŷ = '+eq(state.b0,state.b1);
+}
+
+/* ---------- reveal card ---------- */
+function renderResult(){
+  const c=$('result'); c.hidden=!state.revealed; if(!state.revealed) return;
+  c.innerHTML=`
+    <h2>The OLS answer</h2>
+    <p class="eqn" style="border-color:var(--ols)">ŷ = ${eq(M.b0,M.b1)}</p>
+    <dl>
+      <dt>Minimum SSR</dt><dd>${fmt(M.Smin,1)}</dd>
+      <dt>Your SSR</dt><dd>${fmt(ssr(state.b0,state.b1),1)}</dd>
+      <dt>x̄ (mean schooling)</dt><dd>${fmt(M.xb,2)}</dd>
+      <dt>ȳ (mean wage)</dt><dd>${fmt(M.yb,2)}</dd>
+    </dl>
+    <div class="formula">
+      β̂₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²<br>
+      &nbsp;&nbsp;&nbsp;= ${fmt(M.Sxy,1)} / ${fmt(M.Sxx,1)} = <strong>${fmt(M.b1,3)}</strong><br>
+      β̂₀ = ȳ − β̂₁x̄ = ${fmt(M.yb,2)} − ${fmt(M.b1,3)}·${fmt(M.xb,2)} = <strong>${fmt(M.b0,3)}</strong>
+    </div>
+    <p><strong>Things to notice</strong></p>
+    <ul>
+      <li>The green line passes straight through the ✚ at (x̄, ȳ). Is your line close to it?</li>
+      <li>Set the slope to anything, then use the intercept to make Σ residuals = 0. Did SSR hit the minimum? Why not?</li>
+      <li>At the OLS line, both tangents in the lower chart are flat at once. Those two conditions pin down the two unknowns.</li>
+    </ul>
+    <button class="primary" id="snap">Snap my line to OLS</button>`;
+}
+
+/* ---------- wiring ---------- */
+function renderAll(){renderPlot();renderSlice();renderScore();renderResult();}
+function syncSliders(){$('s0').value=state.b0;$('s1').value=state.b1;}
+function newData(){
+  D=makeData(seed); compute();
+  Object.assign(state,{...START,revealed:false,best:Infinity});
+  $('reveal').textContent='Reveal OLS line';
+  $('tag').textContent=`Simulated · n = ${D.length} · seed ${seed}`;
+  syncSliders(); renderAll();
+}
+$('s0').addEventListener('input',e=>{state.b0=parseFloat(e.target.value);renderAll();});
+$('s1').addEventListener('input',e=>{state.b1=parseFloat(e.target.value);renderAll();});
+$('tSq').addEventListener('change',e=>{state.squares=e.target.checked;renderPlot();});
+$('tRes').addEventListener('change',e=>{state.lines=e.target.checked;renderPlot();});
+$('mSlope').addEventListener('click',()=>{state.mode='slope';$('mSlope').setAttribute('aria-pressed','true');$('mInt').setAttribute('aria-pressed','false');renderSlice();});
+$('mInt').addEventListener('click',()=>{state.mode='int';$('mInt').setAttribute('aria-pressed','true');$('mSlope').setAttribute('aria-pressed','false');renderSlice();});
+$('reveal').addEventListener('click',()=>{
+  state.revealed=!state.revealed;
+  $('reveal').textContent=state.revealed?'Hide OLS line':'Reveal OLS line';
+  renderAll();
+});
+$('reset').addEventListener('click',()=>{Object.assign(state,{...START,best:Infinity});syncSliders();renderAll();});
+$('newSample').addEventListener('click',()=>{seed=Math.floor(Math.random()*99999)+1;newData();});
+document.addEventListener('click',e=>{
+  if(e.target.id==='snap'){state.b0=clamp(M.b0,...RANGE.b0);state.b1=clamp(M.b1,...RANGE.b1);syncSliders();renderAll();}
+});
+
+newData();
+</script>
+</body>
+</html>
