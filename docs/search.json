@@ -1,40 +1,5 @@
 [
   {
-    "objectID": "test.html",
-    "href": "test.html",
-    "title": "Test",
-    "section": "",
-    "text": "A plain paragraph."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Learning to argue with data",
-    "section": "",
-    "text": "Econometrics, in Practice\nEconomic claims are everywhere.\nEducation pays. Pollution harms health. Higher prices reduce demand. A star player is worth the salary.\nBut what would it take to support one of these claims with data?\nThis course is about building an answer—and knowing how much confidence to place in it."
-  },
-  {
-    "objectID": "index.html#our-working-routine",
-    "href": "index.html#our-working-routine",
-    "title": "Learning to argue with data",
-    "section": "Our working routine",
-    "text": "Our working routine\nAsk a question. Be specific about what you want to learn.\nBuild a model. Decide what to compare and what the comparison means.\nExamine the evidence. Estimate relationships and describe uncertainty.\nMake an argument. Explain what the evidence supports, and what it does not."
-  },
-  {
-    "objectID": "index.html#start-exploring",
-    "href": "index.html#start-exploring",
-    "title": "Learning to argue with data",
-    "section": "Start exploring",
-    "text": "Start exploring\n\n01 · Fitting a line\nHow do we summarize a cloud of observations with one straight line? And why do econometricians square the mistakes?\nOpen the first chapter →"
-  },
-  {
-    "objectID": "index.html#what-you-will-find-here",
-    "href": "index.html#what-you-will-find-here",
-    "title": "Learning to argue with data",
-    "section": "What you will find here",
-    "text": "What you will find here\n\nNotes that develop the intuition, mathematics, and interpretation.\nInteractive investigations that let you change a model and see what happens.\nStata labs that turn ideas into reproducible empirical work.\nPractice questions that ask you to explain, not just calculate.\n\n\n\n\n\n\n\nNoteA working course notebook\n\n\n\nThese materials are being developed. The first chapter is a prototype of the format we will use throughout the course."
-  },
-  {
     "objectID": "notes/fitting-a-line.html",
     "href": "notes/fitting-a-line.html",
     "title": "How do we choose a regression line?",
@@ -177,5 +142,33 @@
       "The regression toolkit",
       "01 · Fitting a line"
     ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Learning to argue with data",
+    "section": "",
+    "text": "Econometrics, in Practice\nEconomic claims are everywhere.\nEducation pays. Pollution harms health. Higher prices reduce demand. A star player is worth the salary.\nBut what would it take to support one of these claims with data?\nThis course is about building an answer—and knowing how much confidence to place in it."
+  },
+  {
+    "objectID": "index.html#our-working-routine",
+    "href": "index.html#our-working-routine",
+    "title": "Learning to argue with data",
+    "section": "Our working routine",
+    "text": "Our working routine\nAsk a question. Be specific about what you want to learn.\nBuild a model. Decide what to compare and what the comparison means.\nExamine the evidence. Estimate relationships and describe uncertainty.\nMake an argument. Explain what the evidence supports, and what it does not."
+  },
+  {
+    "objectID": "index.html#start-exploring",
+    "href": "index.html#start-exploring",
+    "title": "Learning to argue with data",
+    "section": "Start exploring",
+    "text": "Start exploring\n\n01 · Fitting a line\nHow do we summarize a cloud of observations with one straight line? And why do econometricians square the mistakes?\nOpen the first chapter →"
+  },
+  {
+    "objectID": "index.html#what-you-will-find-here",
+    "href": "index.html#what-you-will-find-here",
+    "title": "Learning to argue with data",
+    "section": "What you will find here",
+    "text": "What you will find here\n\nNotes that develop the intuition, mathematics, and interpretation.\nInteractive investigations that let you change a model and see what happens.\nStata labs that turn ideas into reproducible empirical work.\nPractice questions that ask you to explain, not just calculate.\n\n\n\n\n\n\n\nNoteA working course notebook\n\n\n\nThese materials are being developed. The first chapter is a prototype of the format we will use throughout the course."
   }
 ]
