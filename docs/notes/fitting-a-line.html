@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Fitted values, residuals, the least-squares criterion, and a derivation of the OLS estimates.">
+<meta name="description" content="Fitted values, residuals, the least-squares criterion, and a complete step-by-step derivation of the OLS estimates.">
 
 <title>How do we choose a regression line? – Econometrics, in Practice</title>
 <style>
@@ -229,9 +229,25 @@ window.Quarto = {
   <li><a href="#a-line-makes-predictions" id="toc-a-line-makes-predictions" class="nav-link" data-scroll-target="#a-line-makes-predictions">A line makes predictions</a></li>
   <li><a href="#why-not-just-add-up-the-residuals" id="toc-why-not-just-add-up-the-residuals" class="nav-link" data-scroll-target="#why-not-just-add-up-the-residuals">Why not just add up the residuals?</a></li>
   <li><a href="#investigation-find-the-line-yourself" id="toc-investigation-find-the-line-yourself" class="nav-link" data-scroll-target="#investigation-find-the-line-yourself">Investigation: find the line yourself</a></li>
-  <li><a href="#the-calculus-we-need" id="toc-the-calculus-we-need" class="nav-link" data-scroll-target="#the-calculus-we-need">The calculus we need</a></li>
+  <li><a href="#the-calculus-and-algebra-toolkit" id="toc-the-calculus-and-algebra-toolkit" class="nav-link" data-scroll-target="#the-calculus-and-algebra-toolkit">The calculus and algebra toolkit</a>
+  <ul class="collapse">
+  <li><a href="#the-power-rule" id="toc-the-power-rule" class="nav-link" data-scroll-target="#the-power-rule">1. The power rule</a></li>
+  <li><a href="#the-chain-rule" id="toc-the-chain-rule" class="nav-link" data-scroll-target="#the-chain-rule">2. The chain rule</a></li>
+  <li><a href="#partial-derivatives" id="toc-partial-derivatives" class="nav-link" data-scroll-target="#partial-derivatives">3. Partial derivatives</a></li>
+  <li><a href="#summation-rules" id="toc-summation-rules" class="nav-link" data-scroll-target="#summation-rules">4. Summation rules</a></li>
+  <li><a href="#sample-means" id="toc-sample-means" class="nav-link" data-scroll-target="#sample-means">5. Sample means</a></li>
+  </ul></li>
   <li><a href="#warm-up-the-best-single-number" id="toc-warm-up-the-best-single-number" class="nav-link" data-scroll-target="#warm-up-the-best-single-number">Warm-up: the best single number</a></li>
-  <li><a href="#deriving-the-ols-estimates" id="toc-deriving-the-ols-estimates" class="nav-link" data-scroll-target="#deriving-the-ols-estimates">Deriving the OLS estimates</a></li>
+  <li><a href="#deriving-the-ols-estimates-step-by-step" id="toc-deriving-the-ols-estimates-step-by-step" class="nav-link" data-scroll-target="#deriving-the-ols-estimates-step-by-step">Deriving the OLS estimates step-by-step</a>
+  <ul class="collapse">
+  <li><a href="#step-1-differentiate-with-respect-to-b_0" id="toc-step-1-differentiate-with-respect-to-b_0" class="nav-link" data-scroll-target="#step-1-differentiate-with-respect-to-b_0">Step 1: Differentiate with respect to <span class="math inline">\(b_0\)</span></a></li>
+  <li><a href="#step-2-differentiate-with-respect-to-b_1" id="toc-step-2-differentiate-with-respect-to-b_1" class="nav-link" data-scroll-target="#step-2-differentiate-with-respect-to-b_1">Step 2: Differentiate with respect to <span class="math inline">\(b_1\)</span></a></li>
+  <li><a href="#step-3-set-both-derivatives-to-zero-the-first-order-conditions" id="toc-step-3-set-both-derivatives-to-zero-the-first-order-conditions" class="nav-link" data-scroll-target="#step-3-set-both-derivatives-to-zero-the-first-order-conditions">Step 3: Set both derivatives to zero (The First-Order Conditions)</a></li>
+  <li><a href="#step-4-express-hatbeta_0-in-terms-of-hatbeta_1" id="toc-step-4-express-hatbeta_0-in-terms-of-hatbeta_1" class="nav-link" data-scroll-target="#step-4-express-hatbeta_0-in-terms-of-hatbeta_1">Step 4: Express <span class="math inline">\(\hat{\beta}_0\)</span> in terms of <span class="math inline">\(\hat{\beta}_1\)</span></a></li>
+  <li><a href="#step-5-substitute-hatbeta_0-into-the-second-condition" id="toc-step-5-substitute-hatbeta_0-into-the-second-condition" class="nav-link" data-scroll-target="#step-5-substitute-hatbeta_0-into-the-second-condition">Step 5: Substitute <span class="math inline">\(\hat{\beta}_0\)</span> into the second condition</a></li>
+  <li><a href="#step-6-simplify-the-deviations-from-the-mean" id="toc-step-6-simplify-the-deviations-from-the-mean" class="nav-link" data-scroll-target="#step-6-simplify-the-deviations-from-the-mean">Step 6: Simplify the deviations from the mean</a></li>
+  <li><a href="#step-7-solve-for-hatbeta_1-and-hatbeta_0" id="toc-step-7-solve-for-hatbeta_1-and-hatbeta_0" class="nav-link" data-scroll-target="#step-7-solve-for-hatbeta_1-and-hatbeta_0">Step 7: Solve for <span class="math inline">\(\hat{\beta}_1\)</span> and <span class="math inline">\(\hat{\beta}_0\)</span></a></li>
+  </ul></li>
   <li><a href="#a-worked-example" id="toc-a-worked-example" class="nav-link" data-scroll-target="#a-worked-example">A worked example</a></li>
   <li><a href="#interpreting-the-estimates" id="toc-interpreting-the-estimates" class="nav-link" data-scroll-target="#interpreting-the-estimates">Interpreting the estimates</a></li>
   <li><a href="#what-the-ols-rule-guarantees-and-what-it-does-not" id="toc-what-the-ols-rule-guarantees-and-what-it-does-not" class="nav-link" data-scroll-target="#what-the-ols-rule-guarantees-and-what-it-does-not">What the OLS rule guarantees, and what it does not</a></li>
@@ -250,7 +266,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Fitted values, residuals, the least-squares criterion, and a derivation of the OLS estimates.
+    Fitted values, residuals, the least-squares criterion, and a complete step-by-step derivation of the OLS estimates.
   </div>
 </div>
 
@@ -275,16 +291,18 @@ window.Quarto = {
 <ul>
 <li>Compute and interpret a fitted value and a residual.</li>
 <li>Explain why we square residuals instead of simply adding them.</li>
-<li>Use the power rule, chain rule, and partial derivatives to find where the sum of squared residuals is smallest.</li>
-<li>Derive and compute the OLS slope and intercept for a small data set.</li>
+<li>Explain why optimization via calculus (setting derivatives to zero) finds the minimum SSR.</li>
+<li>Apply the power rule, chain rule, and summation rules to differentiate the sum of squared residuals.</li>
+<li>Follow and reproduce every algebraic step to derive the OLS formulas for <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</li>
+<li>Derive and compute the OLS slope and intercept for a small data set by hand.</li>
 <li>Interpret the slope and intercept, including their units.</li>
-<li>Separate what the OLS rule <em>guarantees</em> from what it does <em>not</em>.</li>
+<li>Separate what the OLS rule <em>guarantees algebraically</em> from what requires <em>statistical assumptions</em>.</li>
 </ul>
 </div>
 <section id="the-question-before-the-equation" class="level2">
 <h2 class="anchored" data-anchor-id="the-question-before-the-equation">The question before the equation</h2>
 <p>Suppose we observe hourly wages and years of schooling for a group of workers. Plotting them gives a cloud of dots: schooling on the horizontal axis, wages on the vertical axis.</p>
-<p>The cloud suggests a pattern, but it does not give us a <em>number</em> we can report, compare across data sets, or argue about.</p>
+<p>The cloud suggests a pattern, but it does not give us a single <em>number</em> we can report, compare across data sets, or argue about.</p>
 <p>A straight line can. Our task in this chapter is to decide <strong>which</strong> line.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -459,29 +477,26 @@ e_i = y_i - \hat{y}_i
 <div class="callout-body-container callout-body">
 <p>The slope says that, along this line, a worker with one more year of schooling is <em>predicted</em> to earn two dollars more per hour.</p>
 <p>That is a statement about how the line sorts these workers. It is not a claim that giving one particular worker another year of school would raise <em>their</em> wage by two dollars.</p>
-<p>The intercept predicts a wage of <span class="math inline">\(-8\)</span> dollars at zero years of schooling. That is not a plausible wage, but zero lies far outside our data (10 to 18 years). Here the intercept simply positions the line.</p>
+<p>The intercept predicts a wage of <span class="math inline">\(-\$8\)</span> at zero years of schooling. That is not a plausible wage, but zero lies far outside our data (10 to 18 years). Here the intercept simply positions the line.</p>
 </div>
 </div>
 </section>
 <section id="why-not-just-add-up-the-residuals" class="level2">
 <h2 class="anchored" data-anchor-id="why-not-just-add-up-the-residuals">Why not just add up the residuals?</h2>
-<p>The most natural score for a line is the total of its residuals. Consider a different candidate: ignore schooling entirely and predict the same wage for everyone, <span class="math inline">\(\hat{y}_i = 19\)</span>.</p>
+<p>The most natural score for a line might seem to be the total of its residuals. Consider a different candidate: ignore schooling entirely and predict the same wage for everyone, <span class="math inline">\(\hat{y}_i = 19\)</span>.</p>
 <p>Its residuals are <span class="math inline">\(-7, -5, 1, 3, 8\)</span>.</p>
-<p>They add up to <strong>zero</strong>. By the “sum of residuals” rule, this line is perfect, yet it ignores schooling altogether. Positive and negative misses cancel.</p>
-<p>We need a score that counts every miss as a cost. Squaring each residual does that, and the <strong>sum of squared residuals</strong> for a given choice of <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> is</p>
-<p><span class="math display">\[
-\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2
-\]</span></p>
+<p>They add up to <strong>zero</strong>. By the “sum of residuals” rule, this line would appear perfect, yet it ignores schooling altogether! Positive and negative misses cancel each other out.</p>
+<p>We need a score that counts every miss as a positive penalty. Squaring each residual does that, giving the <strong>sum of squared residuals (SSR)</strong>:</p>
 <p><span id="eq-ssr"><span class="math display">\[
-\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2 = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
 \tag{3}\]</span></span></p>
 <p>The notation matters: SSR is a <em>function of the line we choose</em>. Change <span class="math inline">\(b_0\)</span> or <span class="math inline">\(b_1\)</span> and every residual changes.</p>
-<p>Compare our three candidates:</p>
+<p>Compare our candidates:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Candidate line</th>
-<th style="text-align: center;">Sum of residuals</th>
+<th style="text-align: center;">Sum of residuals <span class="math inline">\(\sum e_i\)</span></th>
 <th style="text-align: center;">SSR</th>
 </tr>
 </thead>
@@ -498,26 +513,25 @@ e_i = y_i - \hat{y}_i
 </tr>
 </tbody>
 </table>
-<p>By the SSR criterion, the second line is far better, which matches what our eyes told us. <strong>Ordinary least squares (OLS)</strong> chooses the intercept and slope that make <a href="#eq-ssr" class="quarto-xref">Equation&nbsp;3</a> as small as possible.</p>
+<p>By the SSR criterion, the second line is vastly better, matching our visual intuition. <strong>Ordinary least squares (OLS)</strong> chooses the intercept and slope that make <a href="#eq-ssr" class="quarto-xref">Equation&nbsp;3</a> as small as possible.</p>
 <p>Why squares, rather than another way to prevent cancellation?</p>
 <ul>
-<li><strong>No cancellation.</strong> Every squared miss is non-negative.</li>
-<li><strong>Big misses cost more.</strong> One miss of 4 costs 16, as much as sixteen misses of 1.</li>
-<li><strong>Calculus works.</strong> The squared criterion is smooth, so we can find its minimum with derivatives and obtain a formula.</li>
+<li><strong>No cancellation:</strong> Every squared miss is strictly non-negative.</li>
+<li><strong>Big misses cost disproportionately more:</strong> A miss of 4 costs 16, which is four times worse than a miss of 2 (cost 4).</li>
+<li><strong>Smooth calculus:</strong> The squared criterion is differentiable, allowing us to derive exact, closed-form formulas for the optimal parameters.</li>
 </ul>
-<p>Absolute residuals would also avoid cancellation, but they define a different estimation problem with no simple closed form. It is a legitimate tool, just not the one we are building here.</p>
 </section>
 <section id="investigation-find-the-line-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="investigation-find-the-line-yourself">Investigation: find the line yourself</h2>
-<p>Before we derive anything, try to <em>be</em> the estimator. The applet below uses 20 simulated workers. These data are for learning only. They are not evidence about the actual return to schooling.</p>
+<p>Before we derive anything, try to <em>be</em> the estimator. The applet below uses 20 simulated workers.</p>
 <p><a href="../applets/eyeball-ols.html?seed=123" class="btn btn-success" target="_blank" rel="noopener">Open the investigation in a new tab</a></p>
 <iframe class="applet-frame" src="../applets/eyeball-ols.html?seed=123" title="Interactive investigation: choose an intercept and slope to minimize squared residuals" loading="lazy">
 </iframe>
-<p><strong>Work through these in order, and write down your answers as you go.</strong></p>
+<p><strong>Work through these in order, and write down your answers as you go:</strong></p>
 <ol type="1">
-<li><strong>Predict.</strong> Set the slope to 0. Which intercept will make the residuals sum to zero? Write your guess, then adjust the intercept until “Σ residuals” is close to 0. Record your intercept and the SSR.</li>
-<li><strong>Change one thing.</strong> Raise the slope to 1, then re-adjust the intercept so the residuals again sum to roughly zero. Record both numbers.</li>
-<li><strong>Repeat</strong> for slopes of 2, 3, and 4. Fill in the table below.</li>
+<li><strong>Predict:</strong> Set the slope to 0. Which intercept makes the residuals sum to zero? Write your guess, then adjust the intercept until “Σ residuals” <span class="math inline">\(\approx 0\)</span>. Record your intercept and the SSR.</li>
+<li><strong>Change one thing:</strong> Raise the slope to 1, then re-adjust the intercept so the residuals again sum to roughly zero. Record both numbers.</li>
+<li><strong>Repeat</strong> for slopes of 2, 3, and 4. Fill in the table below:</li>
 </ol>
 <table class="caption-top table">
 <thead>
@@ -556,10 +570,10 @@ e_i = y_i - \hat{y}_i
 </tbody>
 </table>
 <ol start="4" type="1">
-<li><strong>Explain.</strong> Every row has residuals that sum to about zero, yet the SSR differs. What does a zero residual sum tell you, and what does it <em>not</em> tell you?</li>
-<li><strong>Read the lower chart.</strong> Set the chart to “Vary slope.” Move your slope until the red tangent is flat. Then switch to “Vary intercept.” Is it still flat? Why not?</li>
-<li><strong>Alternate</strong> between the two until the tangent is flat in <em>both</em> views.</li>
-<li><strong>Reveal</strong> the OLS line. Compare it to yours. Does the green line pass through <span class="math inline">\((\bar{x}, \bar{y})\)</span>? Does your intercept in step 2 match <span class="math inline">\(\bar{y} - b_1\bar{x}\)</span>?</li>
+<li><strong>Explain:</strong> Every row has residuals that sum to zero, yet the SSR is completely different. What does a zero residual sum tell you, and what does it <em>not</em> tell you?</li>
+<li><strong>Read the lower chart:</strong> Set the chart to “Vary slope.” Move your slope until the red tangent is flat. Then switch to “Vary intercept.” Is it still flat? Why not?</li>
+<li><strong>Alternate</strong> between the two until the tangent is flat in <em>both</em> views simultaneously.</li>
+<li><strong>Reveal</strong> the OLS line. Compare it to yours. Does the green line pass through <span class="math inline">\((\bar{x}, \bar{y})\)</span>?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -571,25 +585,25 @@ e_i = y_i - \hat{y}_i
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Each square visualizes one squared residual at the current plot scale. Squares can overlap or extend past the plotting window, so their visible area is not an exact way to compute SSR. Use the numerical readout for that.</p>
+<p>Each square visualizes one squared residual. Squares can overlap, so their visible area is a visual aid. Use the numerical readout for the exact SSR value.</p>
 </div>
 </div>
 </section>
-<section id="the-calculus-we-need" class="level2">
-<h2 class="anchored" data-anchor-id="the-calculus-we-need">The calculus we need</h2>
-<p>The sliders turn estimation into a search. Calculus replaces the search with a condition that identifies the answer. We need only four ideas.</p>
-<p><strong>The power rule.</strong> For any number <span class="math inline">\(n\)</span>,</p>
-<p><span class="math display">\[
-\frac{d}{dx}\, x^n = n x^{n-1}.
-\]</span></p>
-<p>For example, <span class="math inline">\(\frac{d}{dx}x^2 = 2x^1 = 2x\)</span>.</p>
-<p><strong>The chain rule.</strong> When a function sits inside another function, differentiate the outside, then multiply by the derivative of the inside:</p>
-<p><span class="math display">\[
-\frac{d}{dx}\, f\big(g(x)\big) = f'\big(g(x)\big)\cdot g'(x).
-\]</span></p>
-<p>For example, with <span class="math inline">\(f(u) = u^2\)</span> and <span class="math inline">\(g(b) = y - bx\)</span>:</p>
-<p><span class="math display">\[
-\frac{d}{db}\,(y - bx)^2 = 2(y - bx)\cdot(-x).
+<section id="the-calculus-and-algebra-toolkit" class="level2">
+<h2 class="anchored" data-anchor-id="the-calculus-and-algebra-toolkit">The calculus and algebra toolkit</h2>
+<p>The sliders turn estimation into an experimental search. But how do we find the optimal coefficients mathematically without guessing and sliding?</p>
+<p>To minimize the sum of squared residuals mathematically, we treat <span class="math inline">\(\text{SSR}(b_0, b_1)\)</span> as a mathematical function of the parameters we are adjusting. In calculus, the minimum of a smooth, bowl-shaped function occurs where its slope (tangent line) is completely flat—that is, where its derivative equals zero. Therefore, our optimization method is to take the partial derivative of <span class="math inline">\(\text{SSR}\)</span> with respect to each parameter we are adjusting (<span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>) and set both derivatives equal to zero.</p>
+<p>Here are the mathematical building blocks we need:</p>
+<section id="the-power-rule" class="level3">
+<h3 class="anchored" data-anchor-id="the-power-rule">1. The power rule</h3>
+<p>For any power <span class="math inline">\(k\)</span>: <span class="math display">\[
+\frac{d}{du}\, u^k = k u^{k-1}.
+\]</span> Specifically, <span class="math inline">\(\frac{d}{du}(u^2) = 2u\)</span>.</p>
+</section>
+<section id="the-chain-rule" class="level3">
+<h3 class="anchored" data-anchor-id="the-chain-rule">2. The chain rule</h3>
+<p>When a function sits inside another function, differentiate the outer function, then multiply by the derivative of the inside: <span class="math display">\[
+\frac{d}{db}\, f\big(g(b)\big) = f'\big(g(b)\big)\cdot g'(b).
 \]</span></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -601,128 +615,305 @@ e_i = y_i - \hat{y}_i
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In a regression, the data <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span> are <strong>fixed numbers</strong>. The things we vary are the <strong>coefficients</strong> <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>. When we differentiate SSR, we differentiate with respect to <span class="math inline">\(b_0\)</span> or <span class="math inline">\(b_1\)</span>, never with respect to <span class="math inline">\(x\)</span>.</p>
+<p>In a regression, the data <span class="math inline">\((x_i, y_i)\)</span> are <strong>fixed numbers already collected</strong>. The variables we are choosing and varying are the <strong>coefficients</strong> <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>. When we differentiate SSR, we differentiate with respect to <span class="math inline">\(b_0\)</span> or <span class="math inline">\(b_1\)</span>, never with respect to <span class="math inline">\(x\)</span> or <span class="math inline">\(y\)</span>.</p>
 </div>
 </div>
-<p><strong>Sums.</strong> The derivative of a sum is the sum of the derivatives, and constants factor out. Therefore, derivatives can pass through <span class="math inline">\(\sum\)</span>.</p>
-<p><strong>Partial derivatives.</strong> SSR depends on <em>two</em> coefficients. A partial derivative, written <span class="math inline">\(\partial\,\text{SSR}/\partial b_1\)</span>, changes one coefficient and holds the other fixed. That is exactly what moving one slider does.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Why a flat tangent means the bottom
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Fix one coefficient and treat SSR as a function of the other. It is a quadratic whose squared term has a positive coefficient, so it is an upward-opening bowl. A bowl has exactly one flat spot, and it is the bottom.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Check your understanding
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Differentiate <span class="math inline">\((5 - 3b)^2\)</span> with respect to <span class="math inline">\(b\)</span>. At what value of <span class="math inline">\(b\)</span> is the derivative zero?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Check your answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>By the chain rule, the derivative is <span class="math inline">\(2(5 - 3b)(-3) = -6(5 - 3b)\)</span>. It equals zero when <span class="math inline">\(5 - 3b = 0\)</span>, so <span class="math inline">\(b = 5/3\)</span>.</p>
-</div>
-</div>
-</div>
+</section>
+<section id="partial-derivatives" class="level3">
+<h3 class="anchored" data-anchor-id="partial-derivatives">3. Partial derivatives</h3>
+<p>Because SSR depends on <em>two</em> coefficients (<span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>), a partial derivative <span class="math inline">\(\frac{\partial\,\text{SSR}}{\partial b_0}\)</span> measures how SSR changes when we adjust <span class="math inline">\(b_0\)</span> while holding <span class="math inline">\(b_1\)</span> completely fixed.</p>
+</section>
+<section id="summation-rules" class="level3">
+<h3 class="anchored" data-anchor-id="summation-rules">4. Summation rules</h3>
+<p>The summation sign <span class="math inline">\(\sum_{i=1}^n\)</span> obeys standard algebraic rules:</p>
+<ul>
+<li><strong>Splitting sums:</strong> <span class="math inline">\(\sum_{i=1}^n (a_i + b_i) = \sum_{i=1}^n a_i + \sum_{i=1}^n b_i\)</span>.</li>
+<li><strong>Summing a constant:</strong> Adding a constant <span class="math inline">\(c\)</span> across <span class="math inline">\(n\)</span> observations gives <span class="math inline">\(\sum_{i=1}^n c = c + c + \cdots + c = n c\)</span>.</li>
+<li><strong>Factoring out constants:</strong> If <span class="math inline">\(c\)</span> does not depend on the index <span class="math inline">\(i\)</span>, then <span class="math inline">\(\sum_{i=1}^n c x_i = c \sum_{i=1}^n x_i\)</span>.</li>
+</ul>
+</section>
+<section id="sample-means" class="level3">
+<h3 class="anchored" data-anchor-id="sample-means">5. Sample means</h3>
+<p>The sample averages are defined as: <span class="math display">\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i \quad\iff\quad \sum_{i=1}^n x_i = n\bar{x}
+\]</span> <span class="math display">\[
+\bar{y} = \frac{1}{n}\sum_{i=1}^n y_i \quad\iff\quad \sum_{i=1}^n y_i = n\bar{y}
+\]</span></p>
+</section>
 </section>
 <section id="warm-up-the-best-single-number" class="level2">
 <h2 class="anchored" data-anchor-id="warm-up-the-best-single-number">Warm-up: the best single number</h2>
-<p>Before fitting a line, ask a simpler question. If you could predict every worker’s wage with <strong>one</strong> number <span class="math inline">\(a\)</span>, which would minimize the sum of squared misses?</p>
+<p>Before fitting a line, consider a simpler problem. If you had to predict every worker’s wage using only <strong>one constant number</strong> <span class="math inline">\(a\)</span>, which number minimizes the sum of squared errors?</p>
 <p><span class="math display">\[
-\text{SSR}(a) = \sum_{i=1}^{n} (y_i - a)^2.
+\text{SSR}(a) = \sum_{i=1}^{n} (y_i - a)^2
 \]</span></p>
-<p>Using the chain rule and then the sum rule,</p>
-<p><span class="math display">\[
-\frac{d\,\text{SSR}}{da} = -2\sum_{i=1}^{n}(y_i - a).
-\]</span></p>
-<p>Set this equal to zero and divide by <span class="math inline">\(-2\)</span>:</p>
-<p><span class="math display">\[
-\sum_{i=1}^{n} y_i - n a = 0
-\quad\Longrightarrow\quad
-a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
-\]</span></p>
-<p><strong>The sample mean is the least-squares prediction when you ignore <span class="math inline">\(x\)</span>.</strong> For our five workers, <span class="math inline">\(\bar{y} = 19\)</span>, which is the flat line from earlier, with SSR of 148. Now we let the prediction depend on schooling.</p>
+<p>Let’s differentiate step-by-step:</p>
+<ol type="1">
+<li><p>Differentiate inside the sum with respect to <span class="math inline">\(a\)</span> using the chain rule:</p>
+<ul>
+<li>Outer function: <span class="math inline">\(u^2 \implies 2u = 2(y_i - a)\)</span></li>
+<li>Inner derivative: <span class="math inline">\(\frac{d}{da}(y_i - a) = 0 - 1 = -1\)</span></li>
+<li>Product: <span class="math inline">\(2(y_i - a)(-1) = -2(y_i - a)\)</span></li>
+</ul></li>
+<li><p>Pass the derivative through the sum and factor out the constant <span class="math inline">\(-2\)</span>: <span class="math display">\[
+\frac{d\,\text{SSR}}{da} = \sum_{i=1}^{n} \big[-2(y_i - a)\big] = -2\sum_{i=1}^{n}(y_i - a)
+\]</span></p></li>
+<li><p>Set the derivative equal to zero to find the minimum: <span class="math display">\[
+-2\sum_{i=1}^{n}(y_i - a) = 0
+\]</span></p></li>
+<li><p>Divide both sides by <span class="math inline">\(-2\)</span>: <span class="math display">\[
+\sum_{i=1}^{n}(y_i - a) = 0
+\]</span></p></li>
+<li><p>Split the sum: <span class="math display">\[
+\sum_{i=1}^{n} y_i - \sum_{i=1}^{n} a = 0
+\]</span></p></li>
+<li><p>Since <span class="math inline">\(a\)</span> is constant, <span class="math inline">\(\sum_{i=1}^n a = n a\)</span>: <span class="math display">\[
+\sum_{i=1}^{n} y_i - n a = 0 \quad\Longrightarrow\quad n a = \sum_{i=1}^{n} y_i
+\]</span></p></li>
+<li><p>Divide by <span class="math inline">\(n\)</span>: <span class="math display">\[
+a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}
+\]</span></p></li>
+</ol>
+<p><strong>The sample mean <span class="math inline">\(\bar{y}\)</span> is the least-squares prediction when we do not use <span class="math inline">\(x\)</span>.</strong> Now, let’s allow the prediction to depend on schooling <span class="math inline">\(x_i\)</span>.</p>
 </section>
-<section id="deriving-the-ols-estimates" class="level2">
-<h2 class="anchored" data-anchor-id="deriving-the-ols-estimates">Deriving the OLS estimates</h2>
-<p><strong>Step 1: differentiate with respect to each coefficient.</strong> Using the chain rule, with the inside function <span class="math inline">\(y_i - b_0 - b_1x_i\)</span>:</p>
+<section id="deriving-the-ols-estimates-step-by-step" class="level2">
+<h2 class="anchored" data-anchor-id="deriving-the-ols-estimates-step-by-step">Deriving the OLS estimates step-by-step</h2>
+<p>We want to choose the pair <span class="math inline">\((b_0, b_1)\)</span> that minimizes:</p>
 <p><span class="math display">\[
-\frac{\partial\,\text{SSR}}{\partial b_0}
-= -2\sum_{i=1}^{n}\left(y_i - b_0 - b_1x_i\right)
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n}\left(y_i - b_0 - b_1 x_i\right)^2
+\]</span></p>
+<p>Our systematic strategy:</p>
+<ol type="1">
+<li>Differentiate SSR with respect to <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>.</li>
+<li>Set both derivatives equal to 0 (the First-Order Conditions).</li>
+<li>Express the intercept <span class="math inline">\(\hat{\beta}_0\)</span> in terms of the slope <span class="math inline">\(\hat{\beta}_1\)</span>.</li>
+<li>Substitute that expression into the slope equation to eliminate <span class="math inline">\(\hat{\beta}_0\)</span>.</li>
+<li>Simplify the sums and solve directly for <span class="math inline">\(\hat{\beta}_1\)</span>.</li>
+<li>Calculate <span class="math inline">\(\hat{\beta}_0\)</span> using the solved slope.</li>
+</ol>
+<hr>
+<section id="step-1-differentiate-with-respect-to-b_0" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-differentiate-with-respect-to-b_0">Step 1: Differentiate with respect to <span class="math inline">\(b_0\)</span></h3>
+<p>Treat <span class="math inline">\(b_1\)</span> and all data points as constants. Using the chain rule on each term <span class="math inline">\((y_i - b_0 - b_1 x_i)^2\)</span>:</p>
+<ul>
+<li>Inside derivative: <span class="math inline">\(\frac{\partial}{\partial b_0}(y_i - b_0 - b_1 x_i) = 0 - 1 - 0 = -1\)</span>.</li>
+<li>Outer derivative: <span class="math inline">\(2(y_i - b_0 - b_1 x_i)\)</span>.</li>
+<li>Product: <span class="math inline">\(2(y_i - b_0 - b_1 x_i)(-1) = -2(y_i - b_0 - b_1 x_i)\)</span>.</li>
+</ul>
+<p>Summing across all <span class="math inline">\(n\)</span> observations and pulling the constant <span class="math inline">\(-2\)</span> outside the summation:</p>
+<p><span class="math display">\[
+\frac{\partial\,\text{SSR}}{\partial b_0} = \sum_{i=1}^{n}\left[-2\left(y_i - b_0 - b_1 x_i\right)\right] = -2\sum_{i=1}^{n}\left(y_i - b_0 - b_1 x_i\right)
+\]</span></p>
+<hr>
+</section>
+<section id="step-2-differentiate-with-respect-to-b_1" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-differentiate-with-respect-to-b_1">Step 2: Differentiate with respect to <span class="math inline">\(b_1\)</span></h3>
+<p>Now treat <span class="math inline">\(b_0\)</span> and all data points as constants:</p>
+<ul>
+<li>Inside derivative: <span class="math inline">\(\frac{\partial}{\partial b_1}(y_i - b_0 - b_1 x_i) = 0 - 0 - x_i(1) = -x_i\)</span>.</li>
+<li>Outer derivative: <span class="math inline">\(2(y_i - b_0 - b_1 x_i)\)</span>.</li>
+<li>Product: <span class="math inline">\(2(y_i - b_0 - b_1 x_i)(-x_i) = -2x_i(y_i - b_0 - b_1 x_i)\)</span>.</li>
+</ul>
+<p>Summing across all <span class="math inline">\(n\)</span> observations and pulling the constant <span class="math inline">\(-2\)</span> outside the summation:</p>
+<p><span class="math display">\[
+\frac{\partial\,\text{SSR}}{\partial b_1} = \sum_{i=1}^{n}\left[-2x_i\left(y_i - b_0 - b_1 x_i\right)\right] = -2\sum_{i=1}^{n}x_i\left(y_i - b_0 - b_1 x_i\right)
+\]</span></p>
+<hr>
+</section>
+<section id="step-3-set-both-derivatives-to-zero-the-first-order-conditions" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-set-both-derivatives-to-zero-the-first-order-conditions">Step 3: Set both derivatives to zero (The First-Order Conditions)</h3>
+<p>Let <span class="math inline">\((\hat{\beta}_0, \hat{\beta}_1)\)</span> denote the specific values that minimize SSR.</p>
+<p>Setting both derivatives equal to 0 and dividing by <span class="math inline">\(-2\)</span>:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
 \]</span></p>
 <p><span class="math display">\[
-\frac{\partial\,\text{SSR}}{\partial b_1}
-= -2\sum_{i=1}^{n}x_i\left(y_i - b_0 - b_1x_i\right)
+\sum_{i=1}^{n}x_i\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
 \]</span></p>
-<p><strong>Step 2: set both equal to zero.</strong> At the solution, which we denote with hats, and recognizing the term in parentheses as the residual <span class="math inline">\(\hat{e}_i\)</span>:</p>
+<p>Since the term in parentheses is the OLS residual <span class="math inline">\(\hat{e}_i = y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\)</span>, these conditions state:</p>
 <p><span id="eq-foc"><span class="math display">\[
-\sum_{i=1}^{n}\hat{e}_i = 0
-\qquad\text{and}\qquad
-\sum_{i=1}^{n}x_i\hat{e}_i = 0.
+\sum_{i=1}^{n}\hat{e}_i = 0 \qquad\text{and}\qquad \sum_{i=1}^{n}x_i\hat{e}_i = 0
 \tag{4}\]</span></span></p>
-<p>These are called the <strong>first-order conditions</strong>, or <em>normal equations</em>. You were looking for exactly these when you tried to flatten both tangents in the applet.</p>
-<p><strong>Step 3: solve.</strong> The first condition says <span class="math inline">\(\sum y_i - n\hat{\beta}_0 - \hat{\beta}_1\sum x_i = 0\)</span>. Dividing by <span class="math inline">\(n\)</span> gives</p>
+<p>These are the <strong>normal equations</strong>. We have a system of two linear equations with two unknowns.</p>
+<hr>
+</section>
+<section id="step-4-express-hatbeta_0-in-terms-of-hatbeta_1" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-express-hatbeta_0-in-terms-of-hatbeta_1">Step 4: Express <span class="math inline">\(\hat{\beta}_0\)</span> in terms of <span class="math inline">\(\hat{\beta}_1\)</span></h3>
+<p>Take the first condition:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
+\]</span></p>
+<p>Split the sum:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}y_i - \sum_{i=1}^{n}\hat{\beta}_0 - \sum_{i=1}^{n}\hat{\beta}_1 x_i = 0
+\]</span></p>
+<p>Apply our summation rules (<span class="math inline">\(\sum \hat{\beta}_0 = n\hat{\beta}_0\)</span> and factor out <span class="math inline">\(\hat{\beta}_1\)</span>):</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}y_i - n\hat{\beta}_0 - \hat{\beta}_1\sum_{i=1}^{n} x_i = 0
+\]</span></p>
+<p>Divide every single term by <span class="math inline">\(n\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^{n}y_i - \hat{\beta}_0 - \hat{\beta}_1\left(\frac{1}{n}\sum_{i=1}^{n} x_i\right) = 0
+\]</span></p>
+<p>Recognize the sample means <span class="math inline">\(\bar{y}\)</span> and <span class="math inline">\(\bar{x}\)</span>:</p>
+<p><span class="math display">\[
+\bar{y} - \hat{\beta}_0 - \hat{\beta}_1\bar{x} = 0
+\]</span></p>
+<p>Rearranging for <span class="math inline">\(\hat{\beta}_0\)</span>:</p>
 <p><span id="eq-intercept"><span class="math display">\[
-\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}.
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}
 \tag{5}\]</span></span></p>
-<p>Substitute this into the second condition:</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Crucial conceptual point
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We have <strong>not</strong> solved for the numerical value of <span class="math inline">\(\hat{\beta}_0\)</span> yet, because <span class="math inline">\(\hat{\beta}_1\)</span> is still unknown! Equation <a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a> gives the exact intercept paired with <em>any</em> candidate slope that guarantees the residuals sum to zero. Now we must find the single slope <span class="math inline">\(\hat{\beta}_1\)</span> that also satisfies the second normal equation.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="step-5-substitute-hatbeta_0-into-the-second-condition" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-substitute-hatbeta_0-into-the-second-condition">Step 5: Substitute <span class="math inline">\(\hat{\beta}_0\)</span> into the second condition</h3>
+<p>The second normal equation is:</p>
 <p><span class="math display">\[
-\sum_{i=1}^{n}x_i\left(y_i - \bar{y} + \hat{\beta}_1\bar{x} - \hat{\beta}_1x_i\right) = 0
-\;\Longrightarrow\;
-\sum_{i=1}^{n}x_i(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n}x_i(x_i - \bar{x}).
+\sum_{i=1}^{n} x_i\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
 \]</span></p>
-<p>Two facts about deviations from a mean simplify both sides, because <span class="math inline">\(\sum(y_i - \bar{y}) = 0\)</span> and <span class="math inline">\(\sum(x_i - \bar{x}) = 0\)</span>:</p>
+<p>Substitute <span class="math inline">\(\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}\)</span>:</p>
 <p><span class="math display">\[
-\sum x_i(y_i - \bar{y}) = \sum (x_i - \bar{x})(y_i - \bar{y})
-\qquad
-\sum x_i(x_i - \bar{x}) = \sum (x_i - \bar{x})^2.
+\sum_{i=1}^{n} x_i\left[y_i - (\bar{y} - \hat{\beta}_1\bar{x}) - \hat{\beta}_1 x_i\right] = 0
 \]</span></p>
-<p>Therefore</p>
+<p>Carefully distribute the minus sign:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} x_i\left[y_i - \bar{y} + \hat{\beta}_1\bar{x} - \hat{\beta}_1 x_i\right] = 0
+\]</span></p>
+<p>Group the terms by factoring <span class="math inline">\(-\hat{\beta}_1\)</span> from the last two parts:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} x_i\left[(y_i - \bar{y}) - \hat{\beta}_1(x_i - \bar{x})\right] = 0
+\]</span></p>
+<p>Distribute <span class="math inline">\(x_i\)</span> inside the brackets:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} \left[ x_i(y_i - \bar{y}) - \hat{\beta}_1 x_i(x_i - \bar{x}) \right] = 0
+\]</span></p>
+<p>Split the summation and pull the constant <span class="math inline">\(\hat{\beta}_1\)</span> out:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) - \hat{\beta}_1\sum_{i=1}^{n} x_i(x_i - \bar{x}) = 0
+\]</span></p>
+<p>Move the second term to the right-hand side:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n} x_i(x_i - \bar{x})
+\]</span></p>
+<hr>
+</section>
+<section id="step-6-simplify-the-deviations-from-the-mean" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-simplify-the-deviations-from-the-mean">Step 6: Simplify the deviations from the mean</h3>
+<p>To get the standard textbook formulas, we use a fundamental algebraic property: <strong>deviations from a mean always sum to zero</strong>.</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(x_i - \bar{x}) = \sum_{i=1}^{n} x_i - \sum_{i=1}^{n}\bar{x} = n\bar{x} - n\bar{x} = 0
+\]</span> <span class="math display">\[
+\sum_{i=1}^{n}(y_i - \bar{y}) = \sum_{i=1}^{n} y_i - \sum_{i=1}^{n}\bar{y} = n\bar{y} - n\bar{y} = 0
+\]</span></p>
+<p>Now write each observation as <span class="math inline">\(x_i = (x_i - \bar{x}) + \bar{x}\)</span>. Let’s expand both sums:</p>
+<p><strong>For the left-hand side sum:</strong> <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) &amp;= \sum_{i=1}^{n}\big[(x_i - \bar{x}) + \bar{x}\big](y_i - \bar{y}) \\
+&amp;= \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) + \bar{x}\underbrace{\sum_{i=1}^{n}(y_i - \bar{y})}_{=\,0} \\
+&amp;= \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})
+\end{aligned}
+\]</span></p>
+<p><strong>For the right-hand side sum:</strong> <span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{n} x_i(x_i - \bar{x}) &amp;= \sum_{i=1}^{n}\big[(x_i - \bar{x}) + \bar{x}\big](x_i - \bar{x}) \\
+&amp;= \sum_{i=1}^{n}(x_i - \bar{x})^2 + \bar{x}\underbrace{\sum_{i=1}^{n}(x_i - \bar{x})}_{=\,0} \\
+&amp;= \sum_{i=1}^{n}(x_i - \bar{x})^2
+\end{aligned}
+\]</span></p>
+<hr>
+</section>
+<section id="step-7-solve-for-hatbeta_1-and-hatbeta_0" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-solve-for-hatbeta_1-and-hatbeta_0">Step 7: Solve for <span class="math inline">\(\hat{\beta}_1\)</span> and <span class="math inline">\(\hat{\beta}_0\)</span></h3>
+<p>Substitute these clean expressions back into the equation from Step 5:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n}(x_i - \bar{x})^2
+\]</span></p>
+<p>Provided that <span class="math inline">\(x\)</span> varies across observations (so <span class="math inline">\(\sum (x_i - \bar{x})^2 &gt; 0\)</span>), divide by the denominator:</p>
 <p><span id="eq-slope"><span class="math display">\[
-\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}.
+\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}
 \tag{6}\]</span></span></p>
+<p>Once <span class="math inline">\(\hat{\beta}_1\)</span> is calculated, we plug it directly back into Equation <a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a> to obtain the intercept:</p>
+<p><span class="math display">\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The computational order
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Always calculate in this exact order: <span class="math display">\[\text{Means } (\bar{x}, \bar{y}) \;\longrightarrow\; \text{Slope } \hat{\beta}_1 \;\longrightarrow\; \text{Intercept } \hat{\beta}_0\]</span></p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Read the formula
+<span class="screen-reader-only">Note</span>Reading the slope formula
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The numerator measures how schooling and wages move together around their means. The denominator measures how spread out schooling is.</p>
-<p>If every worker had the same schooling, the denominator would be zero and the slope would be undefined. <strong>You cannot estimate how <span class="math inline">\(y\)</span> changes with <span class="math inline">\(x\)</span> if <span class="math inline">\(x\)</span> never changes.</strong></p>
+<ul>
+<li><strong>Numerator:</strong> Measures sample covariance between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (do higher years of schooling co-occur with higher wages?).</li>
+<li><strong>Denominator:</strong> Measures sample variance of <span class="math inline">\(x\)</span> (how spread out schooling is).</li>
+<li>If every worker had identical schooling, the denominator would be <span class="math inline">\(0\)</span> and the slope would be undefined. <strong>You cannot estimate how <span class="math inline">\(y\)</span> changes with <span class="math inline">\(x\)</span> if <span class="math inline">\(x\)</span> never varies.</strong></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Alternative derivation: centering the data first (The FWL intuition)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There is a clean, alternative way to derive the slope that avoids doing intercept substitution algebra: <strong>center the data around their sample means before differentiating</strong>.</p>
+<ol type="1">
+<li>Define demeaned (centered) variables: <span class="math display">\[\tilde{x}_i = x_i - \bar{x} \qquad\text{and}\qquad \tilde{y}_i = y_i - \bar{y}\]</span></li>
+<li>Because the fitted OLS line must pass through the point of averages <span class="math inline">\((\bar{x}, \bar{y})\)</span>, centering the variables shifts the origin to <span class="math inline">\((\bar{x}, \bar{y})\)</span>. The centered model has <strong>no intercept</strong>: <span class="math display">\[\tilde{y}_i = \beta_1 \tilde{x}_i + e_i\]</span></li>
+<li>Now SSR depends on only <strong>one</strong> unknown parameter (<span class="math inline">\(\beta_1\)</span>): <span class="math display">\[\text{SSR}(\beta_1) = \sum_{i=1}^{n} (\tilde{y}_i - \beta_1 \tilde{x}_i)^2\]</span></li>
+<li>Differentiate with respect to <span class="math inline">\(\beta_1\)</span> using the chain rule: <span class="math display">\[\frac{d\,\text{SSR}}{d\beta_1} = \sum_{i=1}^{n} 2(\tilde{y}_i - \beta_1 \tilde{x}_i)(-\tilde{x}_i) = -2\sum_{i=1}^{n} \tilde{x}_i(\tilde{y}_i - \beta_1 \tilde{x}_i)\]</span></li>
+<li>Set equal to <span class="math inline">\(0\)</span> and divide by <span class="math inline">\(-2\)</span>: <span class="math display">\[\sum_{i=1}^{n} \tilde{x}_i(\tilde{y}_i - \beta_1 \tilde{x}_i) = 0 \quad\Longrightarrow\quad \sum_{i=1}^{n} \tilde{x}_i \tilde{y}_i = \beta_1 \sum_{i=1}^{n} \tilde{x}_i^2\]</span></li>
+<li>Solve directly for <span class="math inline">\(\hat{\beta}_1\)</span>: <span class="math display">\[\hat{\beta}_1 = \frac{\sum_{i=1}^{n} \tilde{x}_i \tilde{y}_i}{\sum_{i=1}^{n} \tilde{x}_i^2} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}\]</span></li>
+</ol>
+<p><em>Why this matters:</em> This is the simple regression version of the <strong>Frisch-Waugh-Lovell (FWL) Theorem</strong>, which we will see in multiple regression: “partialling out” a variable (here, the constant intercept) is mathematically identical to running a regression on the residuals.</p>
+</div>
 </div>
 </div>
 </section>
+</section>
 <section id="a-worked-example" class="level2">
 <h2 class="anchored" data-anchor-id="a-worked-example">A worked example</h2>
-<p>Apply the formulas to the five workers. The means are <span class="math inline">\(\bar{x} = 14\)</span> and <span class="math inline">\(\bar{y} = 19\)</span>.</p>
+<p>Apply the formulas to our five workers. First compute the means: <span class="math display">\[
+\bar{x} = \frac{10 + 12 + 14 + 16 + 18}{5} = \frac{70}{5} = 14
+\]</span> <span class="math display">\[
+\bar{y} = \frac{12 + 14 + 20 + 22 + 27}{5} = \frac{95}{5} = 19
+\]</span></p>
+<p>Now construct the deviations table:</p>
 <table class="caption-top table">
 <caption>Computing the OLS slope by hand</caption>
 <colgroup>
@@ -741,8 +932,8 @@ a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
 <th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(y_i - \bar{y}\)</span></th>
-<th style="text-align: center;">Product</th>
-<th style="text-align: center;"><span class="math inline">\((x_i - \bar{x})^2\)</span></th>
+<th style="text-align: center;">Product <span class="math inline">\((x_i - \bar{x})(y_i - \bar{y})\)</span></th>
+<th style="text-align: center;">Squared <span class="math inline">\((x_i - \bar{x})^2\)</span></th>
 </tr>
 </thead>
 <tbody>
@@ -750,83 +941,162 @@ a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: center;">12</td>
-<td style="text-align: center;">−4</td>
-<td style="text-align: center;">−7</td>
-<td style="text-align: center;">28</td>
-<td style="text-align: center;">16</td>
+<td style="text-align: center;"><span class="math inline">\(10 - 14 = -4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12 - 19 = -7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-4)(-7) = 28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-4)^2 = 16\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">12</td>
 <td style="text-align: center;">14</td>
-<td style="text-align: center;">−2</td>
-<td style="text-align: center;">−5</td>
-<td style="text-align: center;">10</td>
-<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(12 - 14 = -2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(14 - 19 = -5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-2)(-5) = 10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-2)^2 = 4\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
 <td style="text-align: center;">14</td>
 <td style="text-align: center;">20</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(14 - 14 = 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20 - 19 = 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0)(1) = 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0)^2 = 0\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">16</td>
 <td style="text-align: center;">22</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(16 - 14 = 2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22 - 19 = 3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((2)(3) = 6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((2)^2 = 4\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">5</td>
 <td style="text-align: center;">18</td>
 <td style="text-align: center;">27</td>
+<td style="text-align: center;"><span class="math inline">\(18 - 14 = 4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27 - 19 = 8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((4)(8) = 32\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((4)^2 = 16\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Sum</strong></td>
+<td style="text-align: center;"><strong>70</strong></td>
+<td style="text-align: center;"><strong>95</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>76</strong></td>
+<td style="text-align: center;"><strong>40</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Calculate the slope: <span class="math display">\[
+\hat{\beta}_1 = \frac{76}{40} = 1.90
+\]</span></p>
+<p>Calculate the intercept: <span class="math display">\[
+\hat{\beta}_0 = 19 - 1.90(14) = 19 - 26.60 = -7.60
+\]</span></p>
+<p>The OLS regression line is: <span class="math display">\[
+\hat{y}_i = -7.60 + 1.90 x_i
+\]</span></p>
+<p>Let’s check the residuals and SSR:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\hat{y}_i = -7.60 + 1.90x_i\)</span></th>
+<th style="text-align: center;">Residual <span class="math inline">\(\hat{e}_i = y_i - \hat{y}_i\)</span></th>
+<th style="text-align: center;">Squared Residual <span class="math inline">\(\hat{e}_i^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">11.40</td>
+<td style="text-align: center;"><span class="math inline">\(12 - 11.40 = +0.60\)</span></td>
+<td style="text-align: center;">0.36</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">15.20</td>
+<td style="text-align: center;"><span class="math inline">\(14 - 15.20 = -1.20\)</span></td>
+<td style="text-align: center;">1.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">19.00</td>
+<td style="text-align: center;"><span class="math inline">\(20 - 19.00 = +1.00\)</span></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
 <td style="text-align: center;">4</td>
-<td style="text-align: center;">8</td>
-<td style="text-align: center;">32</td>
 <td style="text-align: center;">16</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">22.80</td>
+<td style="text-align: center;"><span class="math inline">\(22 - 22.80 = -0.80\)</span></td>
+<td style="text-align: center;">0.64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">26.60</td>
+<td style="text-align: center;"><span class="math inline">\(27 - 26.60 = +0.40\)</span></td>
+<td style="text-align: center;">0.16</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><strong>Sum</strong></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><strong>76</strong></td>
-<td style="text-align: center;"><strong>40</strong></td>
+<td style="text-align: center;"><strong>0.00</strong></td>
+<td style="text-align: center;"><strong>3.60</strong></td>
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-\hat{\beta}_1 = \frac{76}{40} = 1.9
-\qquad
-\hat{\beta}_0 = 19 - 1.9(14) = -7.6.
-\]</span></p>
-<p>The fitted line is <span class="math inline">\(\hat{y} = -7.6 + 1.9x\)</span>. Its residuals are <span class="math inline">\(0.6,\ -1.2,\ 1.0,\ -0.8,\ 0.4\)</span>, and its SSR is <span class="math inline">\(3.6\)</span>.</p>
+<p>Compare the SSR across all candidate lines:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Line</th>
+<th style="text-align: left;">Candidate line</th>
+<th style="text-align: center;">Sum of residuals</th>
 <th style="text-align: center;">SSR</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Ignore schooling: <span class="math inline">\(\hat{y} = 19\)</span></td>
-<td style="text-align: center;">148</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">148.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Candidate: <span class="math inline">\(\hat{y} = -8 + 2x\)</span></td>
-<td style="text-align: center;">9</td>
+<td style="text-align: center;">−5</td>
+<td style="text-align: center;">9.0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>OLS: <span class="math inline">\(\hat{y} = -7.6 + 1.9x\)</span></strong></td>
-<td style="text-align: center;"><strong>3.6</strong></td>
+<td style="text-align: left;"><strong>OLS line: <span class="math inline">\(\hat{y} = -7.60 + 1.90x\)</span></strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>3.60</strong></td>
 </tr>
 </tbody>
 </table>
@@ -836,39 +1106,26 @@ a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Verify it yourself
+<span class="screen-reader-only">Note</span>Verify the first-order conditions yourself
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Check that the OLS residuals satisfy both conditions in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a>. Do they sum to zero? Does <span class="math inline">\(\sum x_i\hat{e}_i\)</span> equal zero?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Check your answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The residuals sum to <span class="math inline">\(0.6 - 1.2 + 1.0 - 0.8 + 0.4 = 0\)</span>. And <span class="math inline">\(10(0.6) + 12(-1.2) + 14(1.0) + 16(-0.8) + 18(0.4) = 6 - 14.4 + 14 - 12.8 + 7.2 = 0\)</span>.</p>
-</div>
+<ol type="1">
+<li>Do the residuals sum to zero? <span class="math display">\[0.60 - 1.20 + 1.00 - 0.80 + 0.40 = 0.00 \quad \checkmark\]</span></li>
+<li>Does <span class="math inline">\(\sum x_i \hat{e}_i = 0\)</span>? <span class="math display">\[10(0.60) + 12(-1.20) + 14(1.00) + 16(-0.80) + 18(0.40) = 6.0 - 14.4 + 14.0 - 12.8 + 7.2 = 0.00 \quad \checkmark\]</span></li>
+</ol>
 </div>
 </div>
 </section>
 <section id="interpreting-the-estimates" class="level2">
 <h2 class="anchored" data-anchor-id="interpreting-the-estimates">Interpreting the estimates</h2>
-<p><strong>Slope.</strong> Among these five workers, the fitted line associates one additional year of schooling with $1.90 higher hourly wages. The units are <em>dollars per hour, per year of schooling</em>. Always state them.</p>
-<p><strong>Intercept.</strong> The fitted wage at zero years is <span class="math inline">\(-\$7.60\)</span>. Zero is far outside our data, so the intercept is best read as the number that positions the line, not as a prediction about anyone.</p>
-<p><strong>Where the line sits.</strong> <a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a> can be rearranged as <span class="math inline">\(\bar{y} = \hat{\beta}_0 + \hat{\beta}_1\bar{x}\)</span>. The OLS line always passes through the point of means, the green cross in the applet.</p>
+<p><strong>Slope:</strong> Among these five workers, each additional year of schooling is associated with a <strong>$1.90 increase in predicted hourly wage</strong>. The units are <em>dollars per hour per year of schooling</em>. Always report units.</p>
+<p><strong>Intercept:</strong> The predicted wage for a worker with zero years of schooling is <strong><span class="math inline">\(-\$7.60\)</span></strong>. Since zero schooling is far outside the range of our sample data (10–18 years), this number simply anchors the line in space.</p>
+<p><strong>Point of means:</strong> Rearranging <a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a> gives <span class="math inline">\(\bar{y} = \hat{\beta}_0 + \hat{\beta}_1\bar{x}\)</span>. The fitted OLS line <strong>always passes exactly through the sample averages <span class="math inline">\((\bar{x}, \bar{y}) = (14, 19)\)</span></strong>.</p>
 </section>
 <section id="what-the-ols-rule-guarantees-and-what-it-does-not" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-ols-rule-guarantees-and-what-it-does-not">What the OLS rule guarantees, and what it does not</h2>
-<p>Some features are <strong>algebraic</strong>. They follow from the first-order conditions for <em>any</em> sample in which <span class="math inline">\(x\)</span> varies and the model includes an intercept:</p>
+<p>Some features are purely <strong>algebraic</strong>. They hold true by mathematical necessity for <em>any</em> data set with an intercept and variation in <span class="math inline">\(x\)</span>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -876,65 +1133,65 @@ a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Property</th>
-<th style="text-align: left;">Why it holds</th>
+<th style="text-align: left;">Algebraic guarantee</th>
+<th style="text-align: left;">Mathematical reason</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Residuals sum to zero</td>
-<td style="text-align: left;">First condition in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a></td>
+<td style="text-align: left;">Residuals sum to zero (<span class="math inline">\(\sum \hat{e}_i = 0\)</span>)</td>
+<td style="text-align: left;">First-order condition (<a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a>)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Residuals are uncorrelated with <span class="math inline">\(x\)</span> in the sample</td>
-<td style="text-align: left;">Second condition in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a></td>
+<td style="text-align: left;">Residuals are uncorrelated with <span class="math inline">\(x\)</span> in-sample (<span class="math inline">\(\sum x_i \hat{e}_i = 0\)</span>)</td>
+<td style="text-align: left;">First-order condition (<a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a>)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">The line passes through <span class="math inline">\((\bar{x}, \bar{y})\)</span></td>
-<td style="text-align: left;"><a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a></td>
+<td style="text-align: left;">The fitted line passes through <span class="math inline">\((\bar{x}, \bar{y})\)</span></td>
+<td style="text-align: left;">Intercept formula (<a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a>)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">The average fitted value equals <span class="math inline">\(\bar{y}\)</span></td>
-<td style="text-align: left;">Follows from residuals summing to zero</td>
+<td style="text-align: left;">The average of fitted values equals the average of actual values (<span class="math inline">\(\bar{\hat{y}} = \bar{y}\)</span>)</td>
+<td style="text-align: left;">Follows from <span class="math inline">\(\sum \hat{e}_i = 0\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>These are facts about <em>arithmetic</em>. They hold even if the line is a poor description of the data.</p>
-<p>Other things we might hope for are <strong>not</strong> guaranteed by the rule:</p>
+<p>These hold regardless of whether the model makes economic sense.</p>
+<p>By contrast, the following are <strong>not guaranteed</strong> by the OLS formula alone:</p>
 <ul>
-<li>That <span class="math inline">\(\hat{\beta}_1\)</span> equals the true slope in the population we care about.</li>
-<li>That the slope shows what <em>would happen</em> if we changed someone’s schooling.</li>
-<li>That the estimate is precise.</li>
-<li>That a straight line is an appropriate summary outside our data.</li>
+<li>That <span class="math inline">\(\hat{\beta}_1\)</span> represents the true causal effect of schooling on earnings.</li>
+<li>That the relationship is truly linear in the broader population.</li>
+<li>That the estimate is statistically significant or precise.</li>
+<li>That omitted variables (such as innate ability or family background) are not biasing the estimate.</li>
 </ul>
-<p>Each of these requires <em>assumptions</em> about how the data were generated. They are the subject of the next several chapters. Notice the difference: OLS tells you how an estimate is <strong>computed</strong>. It does not tell you what the estimate <strong>means</strong>.</p>
+<p>These require <strong>economic reasoning, research design, and statistical assumptions</strong> (such as the Gauss-Markov assumptions), which we develop in the next chapters.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Looking ahead to the lab
+<span class="screen-reader-only">Tip</span>Looking ahead to the Stata lab
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In Stata, one line will reproduce everything we derived by hand:</p>
+<p>In Stata, a single command carries out this entire derivation:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> wage schooling</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In lab, you will confirm that Stata reports the same slope, intercept, and SSR, then compute the residuals yourself.</p>
+<p>In Lab 1, you will confirm that Stata produces the exact same slope (<span class="math inline">\(1.90\)</span>), intercept (<span class="math inline">\(-7.60\)</span>), and SSR (<span class="math inline">\(3.60\)</span>).</p>
 </div>
 </div>
 </section>
 <section id="before-the-next-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-the-next-class">Before the next class</h2>
 <ol type="1">
-<li>Using the five-worker data, compute SSR for the candidate line <span class="math inline">\(\hat{y} = -6 + 1.8x\)</span>. Is it larger or smaller than 3.6? Could it be smaller? Why or why not?</li>
-<li>A friend says, “My line’s residuals sum to zero, so it must be the OLS line.” Use the flat line <span class="math inline">\(\hat{y} = 19\)</span> to explain why this reasoning fails.</li>
-<li>Suppose one residual doubles in size and nothing else changes. By what factor does its contribution to SSR change?</li>
-<li>Explain, without formulas, why the OLS slope cannot be computed when every worker has the same schooling.</li>
-<li>A newspaper writes: “A regression shows each year of school raises wages by $1.90.” Rewrite the sentence so it states only what the evidence supports.</li>
+<li>Using the five-worker data, compute the SSR for the candidate line <span class="math inline">\(\hat{y} = -6 + 1.8x\)</span>. Is it larger or smaller than <span class="math inline">\(3.60\)</span>? Could any straight line achieve an SSR smaller than <span class="math inline">\(3.60\)</span>? Why or why not?</li>
+<li>A classmate says: <em>“My line has <span class="math inline">\(\sum e_i = 0\)</span>, so it must be the OLS regression line.”</em> Use the flat line <span class="math inline">\(\hat{y} = 19\)</span> to explain why their claim is false.</li>
+<li>If one residual in a regression doubles from <span class="math inline">\(e_i = 3\)</span> to <span class="math inline">\(e_i = 6\)</span>, by what factor does its penalty in the SSR increase?</li>
+<li>Explain, without formulas, why the OLS slope cannot be calculated if every worker in the sample has exactly 12 years of schooling.</li>
+<li>A news headline states: <em>“Regression proves each year of college raises earnings by $1.90 per hour.”</em> Rewrite the headline to accurately reflect what the statistical evidence supports.</li>
 </ol>
 <div class="chapter-close">
-<p><strong>The essential idea:</strong> OLS is a rule for choosing a line: minimize the sum of squared residuals. Understanding the rule is the beginning of an empirical argument, not the end.</p>
+<p><strong>The essential idea:</strong> OLS is an optimization rule: find the line that minimizes squared residuals. Understanding the derivation gives you ownership over how the tool works before we examine what it means economically.</p>
 </div>
 
 

@@ -1,7 +1,7 @@
 ---
 title: "How do we choose a regression line?"
 subtitle: "From a cloud of observations, to a rule, to a formula."
-description: "Fitted values, residuals, the least-squares criterion, and a derivation of the OLS estimates."
+description: "Fitted values, residuals, the least-squares criterion, and a complete step-by-step derivation of the OLS estimates."
 ---
 
 ::: {.chapter-kicker}
@@ -13,10 +13,12 @@ Chapter 1 · The regression toolkit
 
 - Compute and interpret a fitted value and a residual.
 - Explain why we square residuals instead of simply adding them.
-- Use the power rule, chain rule, and partial derivatives to find where the sum of squared residuals is smallest.
-- Derive and compute the OLS slope and intercept for a small data set.
+- Explain why optimization via calculus (setting derivatives to zero) finds the minimum SSR.
+- Apply the power rule, chain rule, and summation rules to differentiate the sum of squared residuals.
+- Follow and reproduce every algebraic step to derive the OLS formulas for $\hat{\beta}_0$ and $\hat{\beta}_1$.
+- Derive and compute the OLS slope and intercept for a small data set by hand.
 - Interpret the slope and intercept, including their units.
-- Separate what the OLS rule *guarantees* from what it does *not*.
+- Separate what the OLS rule *guarantees algebraically* from what requires *statistical assumptions*.
 :::
 
 ## The question before the equation
@@ -25,7 +27,7 @@ Suppose we observe hourly wages and years of schooling for a group of workers.
 Plotting them gives a cloud of dots: schooling on the horizontal axis,
 wages on the vertical axis.
 
-The cloud suggests a pattern, but it does not give us a *number* we can report,
+The cloud suggests a pattern, but it does not give us a single *number* we can report,
 compare across data sets, or argue about.
 
 A straight line can. Our task in this chapter is to decide **which** line.
@@ -119,63 +121,53 @@ That is a statement about how the line sorts these workers.
 It is not a claim that giving one particular worker another year of school
 would raise *their* wage by two dollars.
 
-The intercept predicts a wage of $-8$ dollars at zero years of schooling.
+The intercept predicts a wage of $-\$8$ at zero years of schooling.
 That is not a plausible wage, but zero lies far outside our data (10 to 18 years).
 Here the intercept simply positions the line.
 :::
 
 ## Why not just add up the residuals?
 
-The most natural score for a line is the total of its residuals. Consider a
+The most natural score for a line might seem to be the total of its residuals. Consider a
 different candidate: ignore schooling entirely and predict the same wage for
 everyone, $\hat{y}_i = 19$.
 
 Its residuals are $-7, -5, 1, 3, 8$.
 
-They add up to **zero**. By the "sum of residuals" rule, this line is perfect,
-yet it ignores schooling altogether. Positive and negative misses cancel.
+They add up to **zero**. By the "sum of residuals" rule, this line would appear perfect,
+yet it ignores schooling altogether! Positive and negative misses cancel each other out.
 
-We need a score that counts every miss as a cost. Squaring each residual does that,
-and the **sum of squared residuals** for a given choice of $b_0$ and $b_1$ is
-
-$$
-\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2 
-$$
+We need a score that counts every miss as a positive penalty. Squaring each residual does that,
+giving the **sum of squared residuals (SSR)**:
 
 $$
-\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2 = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
 $$ {#eq-ssr}
 
 The notation matters: SSR is a *function of the line we choose*. Change
 $b_0$ or $b_1$ and every residual changes.
 
-Compare our three candidates:
+Compare our candidates:
 
-| Candidate line | Sum of residuals | SSR |
+| Candidate line | Sum of residuals $\sum e_i$ | SSR |
 |:---|:---:|:---:|
 | $\hat{y} = 19$ (ignore schooling) | 0 | 148 |
 | $\hat{y} = -8 + 2x$ | −5 | 9 |
 
-By the SSR criterion, the second line is far better, which matches what our eyes
-told us. **Ordinary least squares (OLS)** chooses the intercept and slope that make
+By the SSR criterion, the second line is vastly better, matching our visual intuition.
+**Ordinary least squares (OLS)** chooses the intercept and slope that make
 @eq-ssr as small as possible.
 
 Why squares, rather than another way to prevent cancellation?
 
-- **No cancellation.** Every squared miss is non-negative.
-- **Big misses cost more.** One miss of 4 costs 16, as much as sixteen misses of 1.
-- **Calculus works.** The squared criterion is smooth, so we can find its minimum
-  with derivatives and obtain a formula.
-
-Absolute residuals would also avoid cancellation, but they define a different
-estimation problem with no simple closed form. It is a legitimate tool, just not
-the one we are building here.
+- **No cancellation:** Every squared miss is strictly non-negative.
+- **Big misses cost disproportionately more:** A miss of 4 costs 16, which is four times worse than a miss of 2 (cost 4).
+- **Smooth calculus:** The squared criterion is differentiable, allowing us to derive exact, closed-form formulas for the optimal parameters.
 
 ## Investigation: find the line yourself
 
 Before we derive anything, try to *be* the estimator. The applet below uses
-20 simulated workers. These data are for learning only. They are not evidence about
-the actual return to schooling.
+20 simulated workers.
 
 [Open the investigation in a new tab](../applets/eyeball-ols.html?seed=123){.btn .btn-success target="_blank" rel="noopener"}
 
@@ -186,14 +178,11 @@ the actual return to schooling.
   loading="lazy">
 </iframe>
 
-**Work through these in order, and write down your answers as you go.**
+**Work through these in order, and write down your answers as you go:**
 
-1. **Predict.** Set the slope to 0. Which intercept will make the residuals sum
-   to zero? Write your guess, then adjust the intercept until
-   "Σ residuals" is close to 0. Record your intercept and the SSR.
-2. **Change one thing.** Raise the slope to 1, then re-adjust the intercept so
-   the residuals again sum to roughly zero. Record both numbers.
-3. **Repeat** for slopes of 2, 3, and 4. Fill in the table below.
+1. **Predict:** Set the slope to 0. Which intercept makes the residuals sum to zero? Write your guess, then adjust the intercept until "Σ residuals" $\approx 0$. Record your intercept and the SSR.
+2. **Change one thing:** Raise the slope to 1, then re-adjust the intercept so the residuals again sum to roughly zero. Record both numbers.
+3. **Repeat** for slopes of 2, 3, and 4. Fill in the table below:
 
 | Slope $b_1$ | Intercept that makes $\sum e_i \approx 0$ | SSR |
 |:---:|:---:|:---:|
@@ -203,271 +192,463 @@ the actual return to schooling.
 | 3 | | |
 | 4 | | |
 
-4. **Explain.** Every row has residuals that sum to about zero, yet the SSR differs.
-   What does a zero residual sum tell you, and what does it *not* tell you?
-5. **Read the lower chart.** Set the chart to "Vary slope." Move your slope until the
-   red tangent is flat. Then switch to "Vary intercept." Is it still flat? Why not?
-6. **Alternate** between the two until the tangent is flat in *both* views.
-7. **Reveal** the OLS line. Compare it to yours. Does the green line pass through
-   $(\bar{x}, \bar{y})$? Does your intercept in step 2 match $\bar{y} - b_1\bar{x}$?
+4. **Explain:** Every row has residuals that sum to zero, yet the SSR is completely different. What does a zero residual sum tell you, and what does it *not* tell you?
+5. **Read the lower chart:** Set the chart to "Vary slope." Move your slope until the red tangent is flat. Then switch to "Vary intercept." Is it still flat? Why not?
+6. **Alternate** between the two until the tangent is flat in *both* views simultaneously.
+7. **Reveal** the OLS line. Compare it to yours. Does the green line pass through $(\bar{x}, \bar{y})$?
 
 ::: {.callout-note title="A note about the red squares"}
-Each square visualizes one squared residual at the current plot scale. Squares can
-overlap or extend past the plotting window, so their visible area is not an exact
-way to compute SSR. Use the numerical readout for that.
+Each square visualizes one squared residual. Squares can overlap, so their visible area is a visual aid. Use the numerical readout for the exact SSR value.
 :::
 
-## The calculus we need
+## The calculus and algebra toolkit
 
-The sliders turn estimation into a search. Calculus replaces the search with a
-condition that identifies the answer. We need only four ideas.
+The sliders turn estimation into an experimental search. But how do we find the optimal coefficients mathematically without guessing and sliding?
 
-**The power rule.** For any number $n$,
+To minimize the sum of squared residuals mathematically, we treat $\text{SSR}(b_0, b_1)$ as a mathematical function of the parameters we are adjusting. In calculus, the minimum of a smooth, bowl-shaped function occurs where its slope (tangent line) is completely flat—that is, where its derivative equals zero. Therefore, our optimization method is to take the partial derivative of $\text{SSR}$ with respect to each parameter we are adjusting ($b_0$ and $b_1$) and set both derivatives equal to zero.
 
+Here are the mathematical building blocks we need:
+
+### 1. The power rule
+For any power $k$:
 $$
-\frac{d}{dx}\, x^n = n x^{n-1}.
+\frac{d}{du}\, u^k = k u^{k-1}.
 $$
+Specifically, $\frac{d}{du}(u^2) = 2u$.
 
-For example, $\frac{d}{dx}x^2 = 2x^1 = 2x$.
-
-**The chain rule.** When a function sits inside another function, differentiate the
-outside, then multiply by the derivative of the inside:
-
+### 2. The chain rule
+When a function sits inside another function, differentiate the outer function, then multiply by the derivative of the inside:
 $$
-\frac{d}{dx}\, f\big(g(x)\big) = f'\big(g(x)\big)\cdot g'(x).
-$$
-
-For example, with $f(u) = u^2$ and $g(b) = y - bx$:
-
-$$
-\frac{d}{db}\,(y - bx)^2 = 2(y - bx)\cdot(-x).
+\frac{d}{db}\, f\big(g(b)\big) = f'\big(g(b)\big)\cdot g'(b).
 $$
 
 ::: {.callout-warning title="Which symbol is the variable?"}
-In a regression, the data $x_i$ and $y_i$ are **fixed numbers**. The things we vary
-are the **coefficients** $b_0$ and $b_1$. When we differentiate SSR, we differentiate
-with respect to $b_0$ or $b_1$, never with respect to $x$.
+In a regression, the data $(x_i, y_i)$ are **fixed numbers already collected**. The variables we are choosing and varying are the **coefficients** $b_0$ and $b_1$. When we differentiate SSR, we differentiate with respect to $b_0$ or $b_1$, never with respect to $x$ or $y$.
 :::
 
-**Sums.** The derivative of a sum is the sum of the derivatives, and constants
-factor out. Therefore, derivatives can pass through $\sum$.
+### 3. Partial derivatives
+Because SSR depends on *two* coefficients ($b_0$ and $b_1$), a partial derivative $\frac{\partial\,\text{SSR}}{\partial b_0}$ measures how SSR changes when we adjust $b_0$ while holding $b_1$ completely fixed.
 
-**Partial derivatives.** SSR depends on *two* coefficients. A partial derivative,
-written $\partial\,\text{SSR}/\partial b_1$, changes one coefficient and holds the
-other fixed. That is exactly what moving one slider does.
+### 4. Summation rules
+The summation sign $\sum_{i=1}^n$ obeys standard algebraic rules:
 
-::: {.callout-note title="Why a flat tangent means the bottom"}
-Fix one coefficient and treat SSR as a function of the other. It is a quadratic whose
-squared term has a positive coefficient, so it is an upward-opening bowl. A bowl has
-exactly one flat spot, and it is the bottom.
-:::
+- **Splitting sums:** $\sum_{i=1}^n (a_i + b_i) = \sum_{i=1}^n a_i + \sum_{i=1}^n b_i$.
+- **Summing a constant:** Adding a constant $c$ across $n$ observations gives $\sum_{i=1}^n c = c + c + \cdots + c = n c$.
+- **Factoring out constants:** If $c$ does not depend on the index $i$, then $\sum_{i=1}^n c x_i = c \sum_{i=1}^n x_i$.
 
-::: {.callout-note title="Check your understanding"}
-Differentiate $(5 - 3b)^2$ with respect to $b$. At what value of $b$ is the
-derivative zero?
-:::
-
-::: {.callout-tip collapse="true" title="Check your answer"}
-By the chain rule, the derivative is $2(5 - 3b)(-3) = -6(5 - 3b)$.
-It equals zero when $5 - 3b = 0$, so $b = 5/3$.
-:::
+### 5. Sample means
+The sample averages are defined as:
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i \quad\iff\quad \sum_{i=1}^n x_i = n\bar{x}
+$$
+$$
+\bar{y} = \frac{1}{n}\sum_{i=1}^n y_i \quad\iff\quad \sum_{i=1}^n y_i = n\bar{y}
+$$
 
 ## Warm-up: the best single number
 
-Before fitting a line, ask a simpler question. If you could predict every worker's
-wage with **one** number $a$, which would minimize the sum of squared misses?
+Before fitting a line, consider a simpler problem. If you had to predict every worker's wage using only **one constant number** $a$, which number minimizes the sum of squared errors?
 
 $$
-\text{SSR}(a) = \sum_{i=1}^{n} (y_i - a)^2.
+\text{SSR}(a) = \sum_{i=1}^{n} (y_i - a)^2
 $$
 
-Using the chain rule and then the sum rule,
+Let's differentiate step-by-step:
+
+1. Differentiate inside the sum with respect to $a$ using the chain rule:
+   - Outer function: $u^2 \implies 2u = 2(y_i - a)$
+   - Inner derivative: $\frac{d}{da}(y_i - a) = 0 - 1 = -1$
+   - Product: $2(y_i - a)(-1) = -2(y_i - a)$
+
+2. Pass the derivative through the sum and factor out the constant $-2$:
+   $$
+   \frac{d\,\text{SSR}}{da} = \sum_{i=1}^{n} \big[-2(y_i - a)\big] = -2\sum_{i=1}^{n}(y_i - a)
+   $$
+
+3. Set the derivative equal to zero to find the minimum:
+   $$
+   -2\sum_{i=1}^{n}(y_i - a) = 0
+   $$
+
+4. Divide both sides by $-2$:
+   $$
+   \sum_{i=1}^{n}(y_i - a) = 0
+   $$
+
+5. Split the sum:
+   $$
+   \sum_{i=1}^{n} y_i - \sum_{i=1}^{n} a = 0
+   $$
+
+6. Since $a$ is constant, $\sum_{i=1}^n a = n a$:
+   $$
+   \sum_{i=1}^{n} y_i - n a = 0 \quad\Longrightarrow\quad n a = \sum_{i=1}^{n} y_i
+   $$
+
+7. Divide by $n$:
+   $$
+   a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}
+   $$
+
+**The sample mean $\bar{y}$ is the least-squares prediction when we do not use $x$.**
+Now, let's allow the prediction to depend on schooling $x_i$.
+
+## Deriving the OLS estimates step-by-step
+
+We want to choose the pair $(b_0, b_1)$ that minimizes:
 
 $$
-\frac{d\,\text{SSR}}{da} = -2\sum_{i=1}^{n}(y_i - a).
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n}\left(y_i - b_0 - b_1 x_i\right)^2
 $$
 
-Set this equal to zero and divide by $-2$:
+Our systematic strategy:
+
+1. Differentiate SSR with respect to $b_0$ and $b_1$.
+2. Set both derivatives equal to 0 (the First-Order Conditions).
+3. Express the intercept $\hat{\beta}_0$ in terms of the slope $\hat{\beta}_1$.
+4. Substitute that expression into the slope equation to eliminate $\hat{\beta}_0$.
+5. Simplify the sums and solve directly for $\hat{\beta}_1$.
+6. Calculate $\hat{\beta}_0$ using the solved slope.
+
+---
+
+### Step 1: Differentiate with respect to $b_0$
+Treat $b_1$ and all data points as constants. Using the chain rule on each term $(y_i - b_0 - b_1 x_i)^2$:
+
+- Inside derivative: $\frac{\partial}{\partial b_0}(y_i - b_0 - b_1 x_i) = 0 - 1 - 0 = -1$.
+- Outer derivative: $2(y_i - b_0 - b_1 x_i)$.
+- Product: $2(y_i - b_0 - b_1 x_i)(-1) = -2(y_i - b_0 - b_1 x_i)$.
+
+Summing across all $n$ observations and pulling the constant $-2$ outside the summation:
 
 $$
-\sum_{i=1}^{n} y_i - n a = 0
-\quad\Longrightarrow\quad
-a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
+\frac{\partial\,\text{SSR}}{\partial b_0} = \sum_{i=1}^{n}\left[-2\left(y_i - b_0 - b_1 x_i\right)\right] = -2\sum_{i=1}^{n}\left(y_i - b_0 - b_1 x_i\right)
 $$
 
-**The sample mean is the least-squares prediction when you ignore $x$.** For our five
-workers, $\bar{y} = 19$, which is the flat line from earlier, with SSR of 148.
-Now we let the prediction depend on schooling.
+---
 
-## Deriving the OLS estimates
+### Step 2: Differentiate with respect to $b_1$
+Now treat $b_0$ and all data points as constants:
 
-**Step 1: differentiate with respect to each coefficient.**
-Using the chain rule, with the inside function $y_i - b_0 - b_1x_i$:
+- Inside derivative: $\frac{\partial}{\partial b_1}(y_i - b_0 - b_1 x_i) = 0 - 0 - x_i(1) = -x_i$.
+- Outer derivative: $2(y_i - b_0 - b_1 x_i)$.
+- Product: $2(y_i - b_0 - b_1 x_i)(-x_i) = -2x_i(y_i - b_0 - b_1 x_i)$.
 
-$$
-\frac{\partial\,\text{SSR}}{\partial b_0}
-= -2\sum_{i=1}^{n}\left(y_i - b_0 - b_1x_i\right)
-$$
+Summing across all $n$ observations and pulling the constant $-2$ outside the summation:
 
 $$
-\frac{\partial\,\text{SSR}}{\partial b_1}
-= -2\sum_{i=1}^{n}x_i\left(y_i - b_0 - b_1x_i\right)
+\frac{\partial\,\text{SSR}}{\partial b_1} = \sum_{i=1}^{n}\left[-2x_i\left(y_i - b_0 - b_1 x_i\right)\right] = -2\sum_{i=1}^{n}x_i\left(y_i - b_0 - b_1 x_i\right)
 $$
 
-**Step 2: set both equal to zero.** At the solution, which we denote with hats,
-and recognizing the term in parentheses as the residual $\hat{e}_i$:
+---
+
+### Step 3: Set both derivatives to zero (The First-Order Conditions)
+Let $(\hat{\beta}_0, \hat{\beta}_1)$ denote the specific values that minimize SSR.
+
+Setting both derivatives equal to 0 and dividing by $-2$:
 
 $$
-\sum_{i=1}^{n}\hat{e}_i = 0
-\qquad\text{and}\qquad
-\sum_{i=1}^{n}x_i\hat{e}_i = 0.
+\sum_{i=1}^{n}\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
+$$
+
+$$
+\sum_{i=1}^{n}x_i\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
+$$
+
+Since the term in parentheses is the OLS residual $\hat{e}_i = y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i$, these conditions state:
+
+$$
+\sum_{i=1}^{n}\hat{e}_i = 0 \qquad\text{and}\qquad \sum_{i=1}^{n}x_i\hat{e}_i = 0
 $$ {#eq-foc}
 
-These are called the **first-order conditions**, or *normal equations*. You were
-looking for exactly these when you tried to flatten both tangents in the applet.
+These are the **normal equations**. We have a system of two linear equations with two unknowns.
 
-**Step 3: solve.** The first condition says $\sum y_i - n\hat{\beta}_0 - \hat{\beta}_1\sum x_i = 0$.
-Dividing by $n$ gives
+---
+
+### Step 4: Express $\hat{\beta}_0$ in terms of $\hat{\beta}_1$
+Take the first condition:
 
 $$
-\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}.
+\sum_{i=1}^{n}\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
+$$
+
+Split the sum:
+
+$$
+\sum_{i=1}^{n}y_i - \sum_{i=1}^{n}\hat{\beta}_0 - \sum_{i=1}^{n}\hat{\beta}_1 x_i = 0
+$$
+
+Apply our summation rules ($\sum \hat{\beta}_0 = n\hat{\beta}_0$ and factor out $\hat{\beta}_1$):
+
+$$
+\sum_{i=1}^{n}y_i - n\hat{\beta}_0 - \hat{\beta}_1\sum_{i=1}^{n} x_i = 0
+$$
+
+Divide every single term by $n$:
+
+$$
+\frac{1}{n}\sum_{i=1}^{n}y_i - \hat{\beta}_0 - \hat{\beta}_1\left(\frac{1}{n}\sum_{i=1}^{n} x_i\right) = 0
+$$
+
+Recognize the sample means $\bar{y}$ and $\bar{x}$:
+
+$$
+\bar{y} - \hat{\beta}_0 - \hat{\beta}_1\bar{x} = 0
+$$
+
+Rearranging for $\hat{\beta}_0$:
+
+$$
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}
 $$ {#eq-intercept}
 
-Substitute this into the second condition:
+::: {.callout-important title="Crucial conceptual point"}
+We have **not** solved for the numerical value of $\hat{\beta}_0$ yet, because $\hat{\beta}_1$ is still unknown! 
+Equation @eq-intercept gives the exact intercept paired with *any* candidate slope that guarantees the residuals sum to zero. 
+Now we must find the single slope $\hat{\beta}_1$ that also satisfies the second normal equation.
+:::
+
+---
+
+### Step 5: Substitute $\hat{\beta}_0$ into the second condition
+The second normal equation is:
 
 $$
-\sum_{i=1}^{n}x_i\left(y_i - \bar{y} + \hat{\beta}_1\bar{x} - \hat{\beta}_1x_i\right) = 0
-\;\Longrightarrow\;
-\sum_{i=1}^{n}x_i(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n}x_i(x_i - \bar{x}).
+\sum_{i=1}^{n} x_i\left(y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i\right) = 0
 $$
 
-Two facts about deviations from a mean simplify both sides, because
-$\sum(y_i - \bar{y}) = 0$ and $\sum(x_i - \bar{x}) = 0$:
+Substitute $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$:
 
 $$
-\sum x_i(y_i - \bar{y}) = \sum (x_i - \bar{x})(y_i - \bar{y})
-\qquad
-\sum x_i(x_i - \bar{x}) = \sum (x_i - \bar{x})^2.
+\sum_{i=1}^{n} x_i\left[y_i - (\bar{y} - \hat{\beta}_1\bar{x}) - \hat{\beta}_1 x_i\right] = 0
 $$
 
-Therefore
+Carefully distribute the minus sign:
 
 $$
-\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}.
+\sum_{i=1}^{n} x_i\left[y_i - \bar{y} + \hat{\beta}_1\bar{x} - \hat{\beta}_1 x_i\right] = 0
+$$
+
+Group the terms by factoring $-\hat{\beta}_1$ from the last two parts:
+
+$$
+\sum_{i=1}^{n} x_i\left[(y_i - \bar{y}) - \hat{\beta}_1(x_i - \bar{x})\right] = 0
+$$
+
+Distribute $x_i$ inside the brackets:
+
+$$
+\sum_{i=1}^{n} \left[ x_i(y_i - \bar{y}) - \hat{\beta}_1 x_i(x_i - \bar{x}) \right] = 0
+$$
+
+Split the summation and pull the constant $\hat{\beta}_1$ out:
+
+$$
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) - \hat{\beta}_1\sum_{i=1}^{n} x_i(x_i - \bar{x}) = 0
+$$
+
+Move the second term to the right-hand side:
+
+$$
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n} x_i(x_i - \bar{x})
+$$
+
+---
+
+### Step 6: Simplify the deviations from the mean
+To get the standard textbook formulas, we use a fundamental algebraic property: **deviations from a mean always sum to zero**.
+
+$$
+\sum_{i=1}^{n}(x_i - \bar{x}) = \sum_{i=1}^{n} x_i - \sum_{i=1}^{n}\bar{x} = n\bar{x} - n\bar{x} = 0
+$$
+$$
+\sum_{i=1}^{n}(y_i - \bar{y}) = \sum_{i=1}^{n} y_i - \sum_{i=1}^{n}\bar{y} = n\bar{y} - n\bar{y} = 0
+$$
+
+Now write each observation as $x_i = (x_i - \bar{x}) + \bar{x}$. Let's expand both sums:
+
+**For the left-hand side sum:**
+$$
+\begin{aligned}
+\sum_{i=1}^{n} x_i(y_i - \bar{y}) &= \sum_{i=1}^{n}\big[(x_i - \bar{x}) + \bar{x}\big](y_i - \bar{y}) \\
+&= \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) + \bar{x}\underbrace{\sum_{i=1}^{n}(y_i - \bar{y})}_{=\,0} \\
+&= \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})
+\end{aligned}
+$$
+
+**For the right-hand side sum:**
+$$
+\begin{aligned}
+\sum_{i=1}^{n} x_i(x_i - \bar{x}) &= \sum_{i=1}^{n}\big[(x_i - \bar{x}) + \bar{x}\big](x_i - \bar{x}) \\
+&= \sum_{i=1}^{n}(x_i - \bar{x})^2 + \bar{x}\underbrace{\sum_{i=1}^{n}(x_i - \bar{x})}_{=\,0} \\
+&= \sum_{i=1}^{n}(x_i - \bar{x})^2
+\end{aligned}
+$$
+
+---
+
+### Step 7: Solve for $\hat{\beta}_1$ and $\hat{\beta}_0$
+Substitute these clean expressions back into the equation from Step 5:
+
+$$
+\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n}(x_i - \bar{x})^2
+$$
+
+Provided that $x$ varies across observations (so $\sum (x_i - \bar{x})^2 > 0$), divide by the denominator:
+
+$$
+\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}
 $$ {#eq-slope}
 
-::: {.callout-note title="Read the formula"}
-The numerator measures how schooling and wages move together around their means.
-The denominator measures how spread out schooling is.
+Once $\hat{\beta}_1$ is calculated, we plug it directly back into Equation @eq-intercept to obtain the intercept:
 
-If every worker had the same schooling, the denominator would be zero and the slope
-would be undefined. **You cannot estimate how $y$ changes with $x$ if $x$ never changes.**
+$$
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}
+$$
+
+::: {.callout-tip title="The computational order"}
+Always calculate in this exact order:
+$$\text{Means } (\bar{x}, \bar{y}) \;\longrightarrow\; \text{Slope } \hat{\beta}_1 \;\longrightarrow\; \text{Intercept } \hat{\beta}_0$$
+:::
+
+::: {.callout-note title="Reading the slope formula"}
+- **Numerator:** Measures sample covariance between $x$ and $y$ (do higher years of schooling co-occur with higher wages?).
+- **Denominator:** Measures sample variance of $x$ (how spread out schooling is).
+- If every worker had identical schooling, the denominator would be $0$ and the slope would be undefined. **You cannot estimate how $y$ changes with $x$ if $x$ never varies.**
+:::
+
+::: {.callout-tip collapse="true" title="Alternative derivation: centering the data first (The FWL intuition)"}
+There is a clean, alternative way to derive the slope that avoids doing intercept substitution algebra: **center the data around their sample means before differentiating**.
+
+1. Define demeaned (centered) variables:
+   $$\tilde{x}_i = x_i - \bar{x} \qquad\text{and}\qquad \tilde{y}_i = y_i - \bar{y}$$
+2. Because the fitted OLS line must pass through the point of averages $(\bar{x}, \bar{y})$, centering the variables shifts the origin to $(\bar{x}, \bar{y})$. The centered model has **no intercept**:
+   $$\tilde{y}_i = \beta_1 \tilde{x}_i + e_i$$
+3. Now SSR depends on only **one** unknown parameter ($\beta_1$):
+   $$\text{SSR}(\beta_1) = \sum_{i=1}^{n} (\tilde{y}_i - \beta_1 \tilde{x}_i)^2$$
+4. Differentiate with respect to $\beta_1$ using the chain rule:
+   $$\frac{d\,\text{SSR}}{d\beta_1} = \sum_{i=1}^{n} 2(\tilde{y}_i - \beta_1 \tilde{x}_i)(-\tilde{x}_i) = -2\sum_{i=1}^{n} \tilde{x}_i(\tilde{y}_i - \beta_1 \tilde{x}_i)$$
+5. Set equal to $0$ and divide by $-2$:
+   $$\sum_{i=1}^{n} \tilde{x}_i(\tilde{y}_i - \beta_1 \tilde{x}_i) = 0 \quad\Longrightarrow\quad \sum_{i=1}^{n} \tilde{x}_i \tilde{y}_i = \beta_1 \sum_{i=1}^{n} \tilde{x}_i^2$$
+6. Solve directly for $\hat{\beta}_1$:
+   $$\hat{\beta}_1 = \frac{\sum_{i=1}^{n} \tilde{x}_i \tilde{y}_i}{\sum_{i=1}^{n} \tilde{x}_i^2} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}$$
+
+*Why this matters:* This is the simple regression version of the **Frisch-Waugh-Lovell (FWL) Theorem**, which we will see in multiple regression: "partialling out" a variable (here, the constant intercept) is mathematically identical to running a regression on the residuals.
 :::
 
 ## A worked example
 
-Apply the formulas to the five workers. The means are $\bar{x} = 14$ and $\bar{y} = 19$.
+Apply the formulas to our five workers. First compute the means:
+$$
+\bar{x} = \frac{10 + 12 + 14 + 16 + 18}{5} = \frac{70}{5} = 14
+$$
+$$
+\bar{y} = \frac{12 + 14 + 20 + 22 + 27}{5} = \frac{95}{5} = 19
+$$
 
-| $i$ | $x_i$ | $y_i$ | $x_i - \bar{x}$ | $y_i - \bar{y}$ | Product | $(x_i - \bar{x})^2$ |
+Now construct the deviations table:
+
+| $i$ | $x_i$ | $y_i$ | $x_i - \bar{x}$ | $y_i - \bar{y}$ | Product $(x_i - \bar{x})(y_i - \bar{y})$ | Squared $(x_i - \bar{x})^2$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | 10 | 12 | −4 | −7 | 28 | 16 |
-| 2 | 12 | 14 | −2 | −5 | 10 | 4 |
-| 3 | 14 | 20 | 0 | 1 | 0 | 0 |
-| 4 | 16 | 22 | 2 | 3 | 6 | 4 |
-| 5 | 18 | 27 | 4 | 8 | 32 | 16 |
-| **Sum** | | | | | **76** | **40** |
+| 1 | 10 | 12 | $10 - 14 = -4$ | $12 - 19 = -7$ | $(-4)(-7) = 28$ | $(-4)^2 = 16$ |
+| 2 | 12 | 14 | $12 - 14 = -2$ | $14 - 19 = -5$ | $(-2)(-5) = 10$ | $(-2)^2 = 4$ |
+| 3 | 14 | 20 | $14 - 14 = 0$ | $20 - 19 = 1$ | $(0)(1) = 0$ | $(0)^2 = 0$ |
+| 4 | 16 | 22 | $16 - 14 = 2$ | $22 - 19 = 3$ | $(2)(3) = 6$ | $(2)^2 = 4$ |
+| 5 | 18 | 27 | $18 - 14 = 4$ | $27 - 19 = 8$ | $(4)(8) = 32$ | $(4)^2 = 16$ |
+| **Sum** | **70** | **95** | **0** | **0** | **76** | **40** |
 
 : Computing the OLS slope by hand
 
+Calculate the slope:
 $$
-\hat{\beta}_1 = \frac{76}{40} = 1.9
-\qquad
-\hat{\beta}_0 = 19 - 1.9(14) = -7.6.
+\hat{\beta}_1 = \frac{76}{40} = 1.90
 $$
 
-The fitted line is $\hat{y} = -7.6 + 1.9x$. Its residuals are
-$0.6,\ -1.2,\ 1.0,\ -0.8,\ 0.4$, and its SSR is $3.6$.
+Calculate the intercept:
+$$
+\hat{\beta}_0 = 19 - 1.90(14) = 19 - 26.60 = -7.60
+$$
 
-| Line | SSR |
-|:---|:---:|
-| Ignore schooling: $\hat{y} = 19$ | 148 |
-| Candidate: $\hat{y} = -8 + 2x$ | 9 |
-| **OLS: $\hat{y} = -7.6 + 1.9x$** | **3.6** |
+The OLS regression line is:
+$$
+\hat{y}_i = -7.60 + 1.90 x_i
+$$
 
-::: {.callout-note title="Verify it yourself"}
-Check that the OLS residuals satisfy both conditions in @eq-foc. Do they sum to zero?
-Does $\sum x_i\hat{e}_i$ equal zero?
-:::
+Let's check the residuals and SSR:
 
-::: {.callout-tip collapse="true" title="Check your answer"}
-The residuals sum to $0.6 - 1.2 + 1.0 - 0.8 + 0.4 = 0$.
-And $10(0.6) + 12(-1.2) + 14(1.0) + 16(-0.8) + 18(0.4) = 6 - 14.4 + 14 - 12.8 + 7.2 = 0$.
+| $i$ | $x_i$ | $y_i$ | $\hat{y}_i = -7.60 + 1.90x_i$ | Residual $\hat{e}_i = y_i - \hat{y}_i$ | Squared Residual $\hat{e}_i^2$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 10 | 12 | 11.40 | $12 - 11.40 = +0.60$ | 0.36 |
+| 2 | 12 | 14 | 15.20 | $14 - 15.20 = -1.20$ | 1.44 |
+| 3 | 14 | 20 | 19.00 | $20 - 19.00 = +1.00$ | 1.00 |
+| 4 | 16 | 22 | 22.80 | $22 - 22.80 = -0.80$ | 0.64 |
+| 5 | 18 | 27 | 26.60 | $27 - 26.60 = +0.40$ | 0.16 |
+| **Sum** | | | | **0.00** | **3.60** |
+
+Compare the SSR across all candidate lines:
+
+| Candidate line | Sum of residuals | SSR |
+|:---|:---:|:---:|
+| Ignore schooling: $\hat{y} = 19$ | 0 | 148.0 |
+| Candidate: $\hat{y} = -8 + 2x$ | −5 | 9.0 |
+| **OLS line: $\hat{y} = -7.60 + 1.90x$** | **0** | **3.60** |
+
+::: {.callout-note title="Verify the first-order conditions yourself"}
+1. Do the residuals sum to zero?
+   $$0.60 - 1.20 + 1.00 - 0.80 + 0.40 = 0.00 \quad \checkmark$$
+2. Does $\sum x_i \hat{e}_i = 0$?
+   $$10(0.60) + 12(-1.20) + 14(1.00) + 16(-0.80) + 18(0.40) = 6.0 - 14.4 + 14.0 - 12.8 + 7.2 = 0.00 \quad \checkmark$$
 :::
 
 ## Interpreting the estimates
 
-**Slope.** Among these five workers, the fitted line associates one additional year of
-schooling with \$1.90 higher hourly wages. The units are *dollars per hour, per year of
-schooling*. Always state them.
+**Slope:** Among these five workers, each additional year of schooling is associated with a **\$1.90 increase in predicted hourly wage**.
+The units are *dollars per hour per year of schooling*. Always report units.
 
-**Intercept.** The fitted wage at zero years is $-\$7.60$. Zero is far outside our data,
-so the intercept is best read as the number that positions the line, not as a prediction
-about anyone.
+**Intercept:** The predicted wage for a worker with zero years of schooling is **$-\$7.60$**. Since zero schooling is far outside the range of our sample data (10–18 years), this number simply anchors the line in space.
 
-**Where the line sits.** @eq-intercept can be rearranged as
-$\bar{y} = \hat{\beta}_0 + \hat{\beta}_1\bar{x}$. The OLS line always passes through
-the point of means, the green cross in the applet.
+**Point of means:** Rearranging @eq-intercept gives $\bar{y} = \hat{\beta}_0 + \hat{\beta}_1\bar{x}$. The fitted OLS line **always passes exactly through the sample averages $(\bar{x}, \bar{y}) = (14, 19)$**.
 
 ## What the OLS rule guarantees, and what it does not
 
-Some features are **algebraic**. They follow from the first-order conditions for *any*
-sample in which $x$ varies and the model includes an intercept:
+Some features are purely **algebraic**. They hold true by mathematical necessity for *any* data set with an intercept and variation in $x$:
 
-| Property | Why it holds |
+| Algebraic guarantee | Mathematical reason |
 |:---|:---|
-| Residuals sum to zero | First condition in @eq-foc |
-| Residuals are uncorrelated with $x$ in the sample | Second condition in @eq-foc |
-| The line passes through $(\bar{x}, \bar{y})$ | @eq-intercept |
-| The average fitted value equals $\bar{y}$ | Follows from residuals summing to zero |
+| Residuals sum to zero ($\sum \hat{e}_i = 0$) | First-order condition (@eq-foc) |
+| Residuals are uncorrelated with $x$ in-sample ($\sum x_i \hat{e}_i = 0$) | First-order condition (@eq-foc) |
+| The fitted line passes through $(\bar{x}, \bar{y})$ | Intercept formula (@eq-intercept) |
+| The average of fitted values equals the average of actual values ($\bar{\hat{y}} = \bar{y}$) | Follows from $\sum \hat{e}_i = 0$ |
 
-These are facts about *arithmetic*. They hold even if the line is a poor description of the data.
+These hold regardless of whether the model makes economic sense.
 
-Other things we might hope for are **not** guaranteed by the rule:
+By contrast, the following are **not guaranteed** by the OLS formula alone:
 
-- That $\hat{\beta}_1$ equals the true slope in the population we care about.
-- That the slope shows what *would happen* if we changed someone's schooling.
-- That the estimate is precise.
-- That a straight line is an appropriate summary outside our data.
+- That $\hat{\beta}_1$ represents the true causal effect of schooling on earnings.
+- That the relationship is truly linear in the broader population.
+- That the estimate is statistically significant or precise.
+- That omitted variables (such as innate ability or family background) are not biasing the estimate.
 
-Each of these requires *assumptions* about how the data were generated. They are the
-subject of the next several chapters. Notice the difference: OLS tells you how an
-estimate is **computed**. It does not tell you what the estimate **means**.
+These require **economic reasoning, research design, and statistical assumptions** (such as the Gauss-Markov assumptions), which we develop in the next chapters.
 
-::: {.callout-tip title="Looking ahead to the lab"}
-In Stata, one line will reproduce everything we derived by hand:
+::: {.callout-tip title="Looking ahead to the Stata lab"}
+In Stata, a single command carries out this entire derivation:
 
 ```stata
 regress wage schooling
 ```
 
-In lab, you will confirm that Stata reports the same slope, intercept, and SSR,
-then compute the residuals yourself.
+In Lab 1, you will confirm that Stata produces the exact same slope ($1.90$), intercept ($-7.60$), and SSR ($3.60$).
 :::
 
 ## Before the next class
 
-1. Using the five-worker data, compute SSR for the candidate line $\hat{y} = -6 + 1.8x$.
-   Is it larger or smaller than 3.6? Could it be smaller? Why or why not?
-2. A friend says, "My line's residuals sum to zero, so it must be the OLS line."
-   Use the flat line $\hat{y} = 19$ to explain why this reasoning fails.
-3. Suppose one residual doubles in size and nothing else changes. By what factor does
-   its contribution to SSR change?
-4. Explain, without formulas, why the OLS slope cannot be computed when every worker
-   has the same schooling.
-5. A newspaper writes: "A regression shows each year of school raises wages by \$1.90."
-   Rewrite the sentence so it states only what the evidence supports.
+1. Using the five-worker data, compute the SSR for the candidate line $\hat{y} = -6 + 1.8x$. Is it larger or smaller than $3.60$? Could any straight line achieve an SSR smaller than $3.60$? Why or why not?
+2. A classmate says: *"My line has $\sum e_i = 0$, so it must be the OLS regression line."* Use the flat line $\hat{y} = 19$ to explain why their claim is false.
+3. If one residual in a regression doubles from $e_i = 3$ to $e_i = 6$, by what factor does its penalty in the SSR increase?
+4. Explain, without formulas, why the OLS slope cannot be calculated if every worker in the sample has exactly 12 years of schooling.
+5. A news headline states: *"Regression proves each year of college raises earnings by \$1.90 per hour."* Rewrite the headline to accurately reflect what the statistical evidence supports.
 
 ::: {.chapter-close}
-**The essential idea:** OLS is a rule for choosing a line: minimize the sum of squared
-residuals. Understanding the rule is the beginning of an empirical argument, not the end.
+**The essential idea:** OLS is an optimization rule: find the line that minimizes squared residuals. Understanding the derivation gives you ownership over how the tool works before we examine what it means economically.
 :::
