@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
-    - applet/**
+    - applets/*html
 
 website:
   title: "Econometrics, in Practice"
