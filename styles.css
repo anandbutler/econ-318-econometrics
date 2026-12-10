@@ -1,0 +1,132 @@
+/* Field-notebook palette: paper, ink, and green annotations. */
+:root {
+  --paper: #faf7ef;
+  --ink: #20332f;
+  --muted: #596962;
+  --green: #246552;
+  --rule: #d9dfd5;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.18;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-top: 2.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #163e32;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper) !important;
+}
+
+.navbar-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+}
+
+.sidebar-title,
+.sidebar-item {
+  line-height: 1.45;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.chapter-kicker {
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.learning-goals {
+  background: #edf2e9;
+  border-left: 4px solid var(--green);
+  padding: 1rem 1.4rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.learning-goals p:last-child,
+.learning-goals ul:last-child {
+  margin-bottom: 0;
+}
+
+.equation-panel {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  padding: 1.2rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  overflow-x: auto;
+}
+
+.applet-frame {
+  display: block;
+  width: 100%;
+  height: 1450px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: #f5f0e4;
+}
+
+.callout {
+  background: #fffdf8;
+}
+
+.chapter-close {
+  margin-top: 2.5rem;
+  padding: 1.2rem 0;
+  border-top: 3px solid var(--green);
+  font-size: 1.15rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b15a20;
+  outline-offset: 4px;
+}
+
+@media (max-width: 920px) {
+  .applet-frame {
+    height: 2250px;
+  }
+}
+
+@media print {
+  .applet-frame {
+    display: none;
+  }
+}

@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - applets/**
+
+website:
+  title: "Econometrics, in Practice"
+  description: "An introduction to learning from economic data."
+  page-navigation: true
+
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Home
+      - href: notes/fitting-a-line.qmd
+        text: Course notes
+
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - section: "The regression toolkit"
+        contents:
+          - href: notes/fitting-a-line.qmd
+            text: "01 · Fitting a line"
+
+  page-footer:
+    left: "Econometrics, in Practice · Anand Butler"
+    right: "Question → Model → Evidence → Argument"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-title: "On this page"
+    number-sections: false
+    smooth-scroll: true
+    code-copy: true
+    anchor-sections: true
+
+lang: en
