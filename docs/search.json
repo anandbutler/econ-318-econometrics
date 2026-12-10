@@ -1,0 +1,181 @@
+[
+  {
+    "objectID": "test.html",
+    "href": "test.html",
+    "title": "Test",
+    "section": "",
+    "text": "A plain paragraph."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Learning to argue with data",
+    "section": "",
+    "text": "Econometrics, in Practice\nEconomic claims are everywhere.\nEducation pays. Pollution harms health. Higher prices reduce demand. A star player is worth the salary.\nBut what would it take to support one of these claims with data?\nThis course is about building an answer—and knowing how much confidence to place in it."
+  },
+  {
+    "objectID": "index.html#our-working-routine",
+    "href": "index.html#our-working-routine",
+    "title": "Learning to argue with data",
+    "section": "Our working routine",
+    "text": "Our working routine\nAsk a question. Be specific about what you want to learn.\nBuild a model. Decide what to compare and what the comparison means.\nExamine the evidence. Estimate relationships and describe uncertainty.\nMake an argument. Explain what the evidence supports, and what it does not."
+  },
+  {
+    "objectID": "index.html#start-exploring",
+    "href": "index.html#start-exploring",
+    "title": "Learning to argue with data",
+    "section": "Start exploring",
+    "text": "Start exploring\n\n01 · Fitting a line\nHow do we summarize a cloud of observations with one straight line? And why do econometricians square the mistakes?\nOpen the first chapter →"
+  },
+  {
+    "objectID": "index.html#what-you-will-find-here",
+    "href": "index.html#what-you-will-find-here",
+    "title": "Learning to argue with data",
+    "section": "What you will find here",
+    "text": "What you will find here\n\nNotes that develop the intuition, mathematics, and interpretation.\nInteractive investigations that let you change a model and see what happens.\nStata labs that turn ideas into reproducible empirical work.\nPractice questions that ask you to explain, not just calculate.\n\n\n\n\n\n\n\nNoteA working course notebook\n\n\n\nThese materials are being developed. The first chapter is a prototype of the format we will use throughout the course."
+  },
+  {
+    "objectID": "notes/fitting-a-line.html",
+    "href": "notes/fitting-a-line.html",
+    "title": "How do we choose a regression line?",
+    "section": "",
+    "text": "Chapter 1 · The regression toolkit",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#the-question-before-the-equation",
+    "href": "notes/fitting-a-line.html#the-question-before-the-equation",
+    "title": "How do we choose a regression line?",
+    "section": "The question before the equation",
+    "text": "The question before the equation\nSuppose we observe hourly wages and years of schooling for a group of workers. Plotting them gives a cloud of dots: schooling on the horizontal axis, wages on the vertical axis.\nThe cloud suggests a pattern, but it does not give us a number we can report, compare across data sets, or argue about.\nA straight line can. Our task in this chapter is to decide which line.\n\n\n\n\n\n\nTipPause and predict\n\n\n\nPicture an upward-sloping cloud of dots and two candidate lines through it.\nWhat would make one line better than the other? Write down a rule that a classmate could apply without seeing your picture.\n“It looks right” is where intuition starts. Can you turn it into something two people would apply identically?",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#a-line-makes-predictions",
+    "href": "notes/fitting-a-line.html#a-line-makes-predictions",
+    "title": "How do we choose a regression line?",
+    "section": "A line makes predictions",
+    "text": "A line makes predictions\nHere is a small data set. Five workers, with years of schooling \\(x_i\\) and hourly wage \\(y_i\\) (in dollars):\n\nFive workers (simulated for teaching)\n\n\nWorker \\(i\\)\nSchooling \\(x_i\\)\nWage \\(y_i\\)\n\n\n\n\n1\n10\n12\n\n\n2\n12\n14\n\n\n3\n14\n20\n\n\n4\n16\n22\n\n\n5\n18\n27\n\n\n\nA candidate line takes the form\n\\[\n\\hat{y}_i = b_0 + b_1 x_i\n\\tag{1}\\]\nwhere\n\n\\(\\hat{y}_i\\) (“y-hat”) is the wage the line predicts for worker \\(i\\),\n\\(b_0\\) is the intercept, and\n\\(b_1\\) is the slope.\n\nFor now \\(b_0\\) and \\(b_1\\) are candidate values, numbers we are free to change while we search. Once we have chosen the best ones, we will write them \\(\\hat{\\beta}_0\\) and \\(\\hat{\\beta}_1\\).\nTry the candidate line \\(\\hat{y}_i = -8 + 2x_i\\). For worker 1, with 10 years of schooling:\n\\[\n\\hat{y}_1 = -8 + 2(10) = 12.\n\\]\nThe difference between what we observe and what the line predicts is the residual:\n\\[\ne_i = y_i - \\hat{y}_i\n\\tag{2}\\]\nA residual is a vertical distance, measured in the units of the outcome (dollars per hour). A positive residual means the worker earns more than the line predicts. A negative residual means they earn less.\nHere are all five workers under the candidate line:\n\nResiduals for the candidate line \\(\\hat{y} = -8 + 2x\\)\n\n\n\\(i\\)\n\\(x_i\\)\n\\(y_i\\)\n\\(\\hat{y}_i = -8 + 2x_i\\)\n\\(e_i\\)\n\\(e_i^2\\)\n\n\n\n\n1\n10\n12\n12\n0\n0\n\n\n2\n12\n14\n16\n−2\n4\n\n\n3\n14\n20\n20\n0\n0\n\n\n4\n16\n22\n24\n−2\n4\n\n\n5\n18\n27\n28\n−1\n1\n\n\n\n\n\n\n\n\n\nNoteCheck your understanding\n\n\n\nA sixth worker has 15 years of schooling and earns $21 per hour. What does the candidate line predict for this worker? What is the residual?\n\n\n\n\n\n\n\n\nTipCheck your answer\n\n\n\n\n\nThe prediction is \\(-8 + 2(15) = 22\\). The residual is \\(21 - 22 = -1\\): this worker earns one dollar less than the line predicts.\n\n\n\n\n\n\n\n\n\nWarningInterpreting this line\n\n\n\nThe slope says that, along this line, a worker with one more year of schooling is predicted to earn two dollars more per hour.\nThat is a statement about how the line sorts these workers. It is not a claim that giving one particular worker another year of school would raise their wage by two dollars.\nThe intercept predicts a wage of \\(-8\\) dollars at zero years of schooling. That is not a plausible wage, but zero lies far outside our data (10 to 18 years). Here the intercept simply positions the line.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#why-not-just-add-up-the-residuals",
+    "href": "notes/fitting-a-line.html#why-not-just-add-up-the-residuals",
+    "title": "How do we choose a regression line?",
+    "section": "Why not just add up the residuals?",
+    "text": "Why not just add up the residuals?\nThe most natural score for a line is the total of its residuals. Consider a different candidate: ignore schooling entirely and predict the same wage for everyone, \\(\\hat{y}_i = 19\\).\nIts residuals are \\(-7, -5, 1, 3, 8\\).\nThey add up to zero. By the “sum of residuals” rule, this line is perfect, yet it ignores schooling altogether. Positive and negative misses cancel.\nWe need a score that counts every miss as a cost. Squaring each residual does that, and the sum of squared residuals is\n\\[\n\\text{SSR}(b_0, b_1) = \\sum_{i=1}^{n} \\left(y_i - b_0 - b_1 x_i\\right)^2\n\\tag{3}\\]\nThe notation matters: SSR is a function of the line we choose. Change \\(b_0\\) or \\(b_1\\) and every residual changes.\nCompare our three candidates:\n\n\n\nCandidate line\nSum of residuals\nSSR\n\n\n\n\n\\(\\hat{y} = 19\\) (ignore schooling)\n0\n148\n\n\n\\(\\hat{y} = -8 + 2x\\)\n−5\n9\n\n\n\nBy the SSR criterion, the second line is far better, which matches what our eyes told us. Ordinary least squares (OLS) chooses the intercept and slope that make Equation 3 as small as possible.\nWhy squares, rather than another way to prevent cancellation?\n\nNo cancellation. Every squared miss is non-negative.\nBig misses cost more. One miss of 4 costs 16, as much as sixteen misses of 1.\nCalculus works. The squared criterion is smooth, so we can find its minimum with derivatives and obtain a formula.\n\nAbsolute residuals would also avoid cancellation, but they define a different estimation problem with no simple closed form. It is a legitimate tool, just not the one we are building here.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#investigation-find-the-line-yourself",
+    "href": "notes/fitting-a-line.html#investigation-find-the-line-yourself",
+    "title": "How do we choose a regression line?",
+    "section": "Investigation: find the line yourself",
+    "text": "Investigation: find the line yourself\nBefore we derive anything, try to be the estimator. The applet below uses 20 simulated workers. These data are for learning only. They are not evidence about the actual return to schooling.\nOpen the investigation in a new tab\n\n\nWork through these in order, and write down your answers as you go.\n\nPredict. Set the slope to 0. Which intercept will make the residuals sum to zero? Write your guess, then adjust the intercept until “Σ residuals” is close to 0. Record your intercept and the SSR.\nChange one thing. Raise the slope to 1, then re-adjust the intercept so the residuals again sum to roughly zero. Record both numbers.\nRepeat for slopes of 2, 3, and 4. Fill in the table below.\n\n\n\n\nSlope \\(b_1\\)\nIntercept that makes \\(\\sum e_i \\approx 0\\)\nSSR\n\n\n\n\n0\n\n\n\n\n1\n\n\n\n\n2\n\n\n\n\n3\n\n\n\n\n4\n\n\n\n\n\n\nExplain. Every row has residuals that sum to about zero, yet the SSR differs. What does a zero residual sum tell you, and what does it not tell you?\nRead the lower chart. Set the chart to “Vary slope.” Move your slope until the red tangent is flat. Then switch to “Vary intercept.” Is it still flat? Why not?\nAlternate between the two until the tangent is flat in both views.\nReveal the OLS line. Compare it to yours. Does the green line pass through \\((\\bar{x}, \\bar{y})\\)? Does your intercept in step 2 match \\(\\bar{y} - b_1\\bar{x}\\)?\n\n\n\n\n\n\n\nNoteA note about the red squares\n\n\n\nEach square visualizes one squared residual at the current plot scale. Squares can overlap or extend past the plotting window, so their visible area is not an exact way to compute SSR. Use the numerical readout for that.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#the-calculus-we-need",
+    "href": "notes/fitting-a-line.html#the-calculus-we-need",
+    "title": "How do we choose a regression line?",
+    "section": "The calculus we need",
+    "text": "The calculus we need\nThe sliders turn estimation into a search. Calculus replaces the search with a condition that identifies the answer. We need only four ideas.\nThe power rule. For any number \\(n\\),\n\\[\n\\frac{d}{dx}\\, x^n = n x^{n-1}.\n\\]\nFor example, \\(\\frac{d}{dx}x^2 = 2x\\).\nThe chain rule. When a function sits inside another function, differentiate the outside, then multiply by the derivative of the inside:\n\\[\n\\frac{d}{dx}\\, f\\big(g(x)\\big) = f'\\big(g(x)\\big)\\cdot g'(x).\n\\]\nFor example, with \\(f(u) = u^2\\) and \\(g(b) = y - bx\\):\n\\[\n\\frac{d}{db}\\,(y - bx)^2 = 2(y - bx)\\cdot(-x).\n\\]\n\n\n\n\n\n\nWarningWhich symbol is the variable?\n\n\n\nIn a regression, the data \\(x_i\\) and \\(y_i\\) are fixed numbers. The things we vary are the coefficients \\(b_0\\) and \\(b_1\\). When we differentiate SSR, we differentiate with respect to \\(b_0\\) or \\(b_1\\), never with respect to \\(x\\).\n\n\nSums. The derivative of a sum is the sum of the derivatives, and constants factor out. Therefore, derivatives can pass through \\(\\sum\\).\nPartial derivatives. SSR depends on two coefficients. A partial derivative, written \\(\\partial\\,\\text{SSR}/\\partial b_1\\), changes one coefficient and holds the other fixed. That is exactly what moving one slider does.\n\n\n\n\n\n\nNoteWhy a flat tangent means the bottom\n\n\n\nFix one coefficient and treat SSR as a function of the other. It is a quadratic whose squared term has a positive coefficient, so it is an upward-opening bowl. A bowl has exactly one flat spot, and it is the bottom.\n\n\n\n\n\n\n\n\nNoteCheck your understanding\n\n\n\nDifferentiate \\((5 - 3b)^2\\) with respect to \\(b\\). At what value of \\(b\\) is the derivative zero?\n\n\n\n\n\n\n\n\nTipCheck your answer\n\n\n\n\n\nBy the chain rule, the derivative is \\(2(5 - 3b)(-3) = -6(5 - 3b)\\). It equals zero when \\(5 - 3b = 0\\), so \\(b = 5/3\\).",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#warm-up-the-best-single-number",
+    "href": "notes/fitting-a-line.html#warm-up-the-best-single-number",
+    "title": "How do we choose a regression line?",
+    "section": "Warm-up: the best single number",
+    "text": "Warm-up: the best single number\nBefore fitting a line, ask a simpler question. If you could predict every worker’s wage with one number \\(a\\), which would minimize the sum of squared misses?\n\\[\n\\text{SSR}(a) = \\sum_{i=1}^{n} (y_i - a)^2.\n\\]\nUsing the chain rule and then the sum rule,\n\\[\n\\frac{d\\,\\text{SSR}}{da} = -2\\sum_{i=1}^{n}(y_i - a).\n\\]\nSet this equal to zero and divide by \\(-2\\):\n\\[\n\\sum_{i=1}^{n} y_i - n a = 0\n\\quad\\Longrightarrow\\quad\na = \\frac{1}{n}\\sum_{i=1}^{n} y_i = \\bar{y}.\n\\]\nThe sample mean is the least-squares prediction when you ignore \\(x\\). For our five workers, \\(\\bar{y} = 19\\), which is the flat line from earlier, with SSR of 148. Now we let the prediction depend on schooling.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#deriving-the-ols-estimates",
+    "href": "notes/fitting-a-line.html#deriving-the-ols-estimates",
+    "title": "How do we choose a regression line?",
+    "section": "Deriving the OLS estimates",
+    "text": "Deriving the OLS estimates\nStep 1: differentiate with respect to each coefficient. Using the chain rule, with the inside function \\(y_i - b_0 - b_1x_i\\):\n\\[\n\\frac{\\partial\\,\\text{SSR}}{\\partial b_0}\n= -2\\sum_{i=1}^{n}\\left(y_i - b_0 - b_1x_i\\right)\n\\]\n\\[\n\\frac{\\partial\\,\\text{SSR}}{\\partial b_1}\n= -2\\sum_{i=1}^{n}x_i\\left(y_i - b_0 - b_1x_i\\right)\n\\]\nStep 2: set both equal to zero. At the solution, which we denote with hats, and recognizing the term in parentheses as the residual \\(\\hat{e}_i\\):\n\\[\n\\sum_{i=1}^{n}\\hat{e}_i = 0\n\\qquad\\text{and}\\qquad\n\\sum_{i=1}^{n}x_i\\hat{e}_i = 0.\n\\tag{4}\\]\nThese are called the first-order conditions, or normal equations. You were looking for exactly these when you tried to flatten both tangents in the applet.\nStep 3: solve. The first condition says \\(\\sum y_i - n\\hat{\\beta}_0 - \\hat{\\beta}_1\\sum x_i = 0\\). Dividing by \\(n\\) gives\n\\[\n\\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1\\bar{x}.\n\\tag{5}\\]\nSubstitute this into the second condition:\n\\[\n\\sum_{i=1}^{n}x_i\\left(y_i - \\bar{y} + \\hat{\\beta}_1\\bar{x} - \\hat{\\beta}_1x_i\\right) = 0\n\\;\\Longrightarrow\\;\n\\sum_{i=1}^{n}x_i(y_i - \\bar{y}) = \\hat{\\beta}_1\\sum_{i=1}^{n}x_i(x_i - \\bar{x}).\n\\]\nTwo facts about deviations from a mean simplify both sides, because \\(\\sum(y_i - \\bar{y}) = 0\\) and \\(\\sum(x_i - \\bar{x}) = 0\\):\n\\[\n\\sum x_i(y_i - \\bar{y}) = \\sum (x_i - \\bar{x})(y_i - \\bar{y})\n\\qquad\n\\sum x_i(x_i - \\bar{x}) = \\sum (x_i - \\bar{x})^2.\n\\]\nTherefore\n\\[\n\\hat{\\beta}_1 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}.\n\\tag{6}\\]\n\n\n\n\n\n\nNoteRead the formula\n\n\n\nThe numerator measures how schooling and wages move together around their means. The denominator measures how spread out schooling is.\nIf every worker had the same schooling, the denominator would be zero and the slope would be undefined. You cannot estimate how \\(y\\) changes with \\(x\\) if \\(x\\) never changes.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#a-worked-example",
+    "href": "notes/fitting-a-line.html#a-worked-example",
+    "title": "How do we choose a regression line?",
+    "section": "A worked example",
+    "text": "A worked example\nApply the formulas to the five workers. The means are \\(\\bar{x} = 14\\) and \\(\\bar{y} = 19\\).\n\nComputing the OLS slope by hand\n\n\n\n\n\n\n\n\n\n\n\n\\(i\\)\n\\(x_i\\)\n\\(y_i\\)\n\\(x_i - \\bar{x}\\)\n\\(y_i - \\bar{y}\\)\nProduct\n\\((x_i - \\bar{x})^2\\)\n\n\n\n\n1\n10\n12\n−4\n−7\n28\n16\n\n\n2\n12\n14\n−2\n−5\n10\n4\n\n\n3\n14\n20\n0\n1\n0\n0\n\n\n4\n16\n22\n2\n3\n6\n4\n\n\n5\n18\n27\n4\n8\n32\n16\n\n\nSum\n\n\n\n\n76\n40\n\n\n\n\\[\n\\hat{\\beta}_1 = \\frac{76}{40} = 1.9\n\\qquad\n\\hat{\\beta}_0 = 19 - 1.9(14) = -7.6.\n\\]\nThe fitted line is \\(\\hat{y} = -7.6 + 1.9x\\). Its residuals are \\(0.6,\\ -1.2,\\ 1.0,\\ -0.8,\\ 0.4\\), and its SSR is \\(3.6\\).\n\n\n\nLine\nSSR\n\n\n\n\nIgnore schooling: \\(\\hat{y} = 19\\)\n148\n\n\nCandidate: \\(\\hat{y} = -8 + 2x\\)\n9\n\n\nOLS: \\(\\hat{y} = -7.6 + 1.9x\\)\n3.6\n\n\n\n\n\n\n\n\n\nNoteVerify it yourself\n\n\n\nCheck that the OLS residuals satisfy both conditions in Equation 4. Do they sum to zero? Does \\(\\sum x_i\\hat{e}_i\\) equal zero?\n\n\n\n\n\n\n\n\nTipCheck your answer\n\n\n\n\n\nThe residuals sum to \\(0.6 - 1.2 + 1.0 - 0.8 + 0.4 = 0\\). And \\(10(0.6) + 12(-1.2) + 14(1.0) + 16(-0.8) + 18(0.4) = 6 - 14.4 + 14 - 12.8 + 7.2 = 0\\).",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#interpreting-the-estimates",
+    "href": "notes/fitting-a-line.html#interpreting-the-estimates",
+    "title": "How do we choose a regression line?",
+    "section": "Interpreting the estimates",
+    "text": "Interpreting the estimates\nSlope. Among these five workers, the fitted line associates one additional year of schooling with $1.90 higher hourly wages. The units are dollars per hour, per year of schooling. Always state them.\nIntercept. The fitted wage at zero years is \\(-\\$7.60\\). Zero is far outside our data, so the intercept is best read as the number that positions the line, not as a prediction about anyone.\nWhere the line sits. Equation 5 can be rearranged as \\(\\bar{y} = \\hat{\\beta}_0 + \\hat{\\beta}_1\\bar{x}\\). The OLS line always passes through the point of means, the green cross in the applet.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#what-the-ols-rule-guarantees-and-what-it-does-not",
+    "href": "notes/fitting-a-line.html#what-the-ols-rule-guarantees-and-what-it-does-not",
+    "title": "How do we choose a regression line?",
+    "section": "What the OLS rule guarantees, and what it does not",
+    "text": "What the OLS rule guarantees, and what it does not\nSome features are algebraic. They follow from the first-order conditions for any sample in which \\(x\\) varies and the model includes an intercept:\n\n\n\n\n\n\n\nProperty\nWhy it holds\n\n\n\n\nResiduals sum to zero\nFirst condition in Equation 4\n\n\nResiduals are uncorrelated with \\(x\\) in the sample\nSecond condition in Equation 4\n\n\nThe line passes through \\((\\bar{x}, \\bar{y})\\)\nEquation 5\n\n\nThe average fitted value equals \\(\\bar{y}\\)\nFollows from residuals summing to zero\n\n\n\nThese are facts about arithmetic. They hold even if the line is a poor description of the data.\nOther things we might hope for are not guaranteed by the rule:\n\nThat \\(\\hat{\\beta}_1\\) equals the true slope in the population we care about.\nThat the slope shows what would happen if we changed someone’s schooling.\nThat the estimate is precise.\nThat a straight line is an appropriate summary outside our data.\n\nEach of these requires assumptions about how the data were generated. They are the subject of the next several chapters. Notice the difference: OLS tells you how an estimate is computed. It does not tell you what the estimate means.\n\n\n\n\n\n\nTipLooking ahead to the lab\n\n\n\nIn Stata, one line will reproduce everything we derived by hand:\nregress wage schooling\nIn lab, you will confirm that Stata reports the same slope, intercept, and SSR, then compute the residuals yourself.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  },
+  {
+    "objectID": "notes/fitting-a-line.html#before-the-next-class",
+    "href": "notes/fitting-a-line.html#before-the-next-class",
+    "title": "How do we choose a regression line?",
+    "section": "Before the next class",
+    "text": "Before the next class\n\nUsing the five-worker data, compute SSR for the candidate line \\(\\hat{y} = -6 + 1.8x\\). Is it larger or smaller than 3.6? Could it be smaller? Why or why not?\nA friend says, “My line’s residuals sum to zero, so it must be the OLS line.” Use the flat line \\(\\hat{y} = 19\\) to explain why this reasoning fails.\nSuppose one residual doubles in size and nothing else changes. By what factor does its contribution to SSR change?\nExplain, without formulas, why the OLS slope cannot be computed when every worker has the same schooling.\nA newspaper writes: “A regression shows each year of school raises wages by $1.90.” Rewrite the sentence so it states only what the evidence supports.\n\n\nThe essential idea: OLS is a rule for choosing a line: minimize the sum of squared residuals. Understanding the rule is the beginning of an empirical argument, not the end.",
+    "crumbs": [
+      "Home",
+      "The regression toolkit",
+      "01 · Fitting a line"
+    ]
+  }
+]

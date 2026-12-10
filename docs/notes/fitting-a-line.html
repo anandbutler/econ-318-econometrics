@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -156,8 +220,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-question-before-the-equation" id="toc-the-question-before-the-equation" class="nav-link active" data-scroll-target="#the-question-before-the-equation">The question before the equation</a></li>
+  <li><a href="#a-line-makes-predictions" id="toc-a-line-makes-predictions" class="nav-link" data-scroll-target="#a-line-makes-predictions">A line makes predictions</a></li>
+  <li><a href="#why-not-just-add-up-the-residuals" id="toc-why-not-just-add-up-the-residuals" class="nav-link" data-scroll-target="#why-not-just-add-up-the-residuals">Why not just add up the residuals?</a></li>
+  <li><a href="#investigation-find-the-line-yourself" id="toc-investigation-find-the-line-yourself" class="nav-link" data-scroll-target="#investigation-find-the-line-yourself">Investigation: find the line yourself</a></li>
+  <li><a href="#the-calculus-we-need" id="toc-the-calculus-we-need" class="nav-link" data-scroll-target="#the-calculus-we-need">The calculus we need</a></li>
+  <li><a href="#warm-up-the-best-single-number" id="toc-warm-up-the-best-single-number" class="nav-link" data-scroll-target="#warm-up-the-best-single-number">Warm-up: the best single number</a></li>
+  <li><a href="#deriving-the-ols-estimates" id="toc-deriving-the-ols-estimates" class="nav-link" data-scroll-target="#deriving-the-ols-estimates">Deriving the OLS estimates</a></li>
+  <li><a href="#a-worked-example" id="toc-a-worked-example" class="nav-link" data-scroll-target="#a-worked-example">A worked example</a></li>
+  <li><a href="#interpreting-the-estimates" id="toc-interpreting-the-estimates" class="nav-link" data-scroll-target="#interpreting-the-estimates">Interpreting the estimates</a></li>
+  <li><a href="#what-the-ols-rule-guarantees-and-what-it-does-not" id="toc-what-the-ols-rule-guarantees-and-what-it-does-not" class="nav-link" data-scroll-target="#what-the-ols-rule-guarantees-and-what-it-does-not">What the OLS rule guarantees, and what it does not</a></li>
+  <li><a href="#before-the-next-class" id="toc-before-the-next-class" class="nav-link" data-scroll-target="#before-the-next-class">Before the next class</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -187,9 +267,675 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<hr>
+<div class="chapter-kicker">
+<p>Chapter 1 · The regression toolkit</p>
+</div>
+<div class="learning-goals">
+<p><strong>By the end of this chapter you should be able to:</strong></p>
+<ul>
+<li>Compute and interpret a fitted value and a residual.</li>
+<li>Explain why we square residuals instead of simply adding them.</li>
+<li>Use the power rule, chain rule, and partial derivatives to find where the sum of squared residuals is smallest.</li>
+<li>Derive and compute the OLS slope and intercept for a small data set.</li>
+<li>Interpret the slope and intercept, including their units.</li>
+<li>Separate what the OLS rule <em>guarantees</em> from what it does <em>not</em>.</li>
+</ul>
+</div>
+<section id="the-question-before-the-equation" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-before-the-equation">The question before the equation</h2>
+<p>Suppose we observe hourly wages and years of schooling for a group of workers. Plotting them gives a cloud of dots: schooling on the horizontal axis, wages on the vertical axis.</p>
+<p>The cloud suggests a pattern, but it does not give us a <em>number</em> we can report, compare across data sets, or argue about.</p>
+<p>A straight line can. Our task in this chapter is to decide <strong>which</strong> line.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pause and predict
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Picture an upward-sloping cloud of dots and two candidate lines through it.</p>
+<p>What would make one line <em>better</em> than the other? Write down a rule that a classmate could apply without seeing your picture.</p>
+<p>“It looks right” is where intuition starts. Can you turn it into something two people would apply identically?</p>
+</div>
+</div>
+</section>
+<section id="a-line-makes-predictions" class="level2">
+<h2 class="anchored" data-anchor-id="a-line-makes-predictions">A line makes predictions</h2>
+<p>Here is a small data set. Five workers, with years of schooling <span class="math inline">\(x_i\)</span> and hourly wage <span class="math inline">\(y_i\)</span> (in dollars):</p>
+<table class="caption-top table">
+<caption>Five workers (simulated for teaching)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Worker <span class="math inline">\(i\)</span></th>
+<th style="text-align: center;">Schooling <span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;">Wage <span class="math inline">\(y_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">27</td>
+</tr>
+</tbody>
+</table>
+<p>A candidate line takes the form</p>
+<p><span id="eq-line"><span class="math display">\[
+\hat{y}_i = b_0 + b_1 x_i
+\tag{1}\]</span></span></p>
+<p>where</p>
+<ul>
+<li><span class="math inline">\(\hat{y}_i\)</span> (“y-hat”) is the wage the line <strong>predicts</strong> for worker <span class="math inline">\(i\)</span>,</li>
+<li><span class="math inline">\(b_0\)</span> is the <strong>intercept</strong>, and</li>
+<li><span class="math inline">\(b_1\)</span> is the <strong>slope</strong>.</li>
+</ul>
+<p>For now <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span> are <em>candidate</em> values, numbers we are free to change while we search. Once we have chosen the best ones, we will write them <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
+<p>Try the candidate line <span class="math inline">\(\hat{y}_i = -8 + 2x_i\)</span>. For worker 1, with 10 years of schooling:</p>
+<p><span class="math display">\[
+\hat{y}_1 = -8 + 2(10) = 12.
+\]</span></p>
+<p>The difference between what we observe and what the line predicts is the <strong>residual</strong>:</p>
+<p><span id="eq-resid"><span class="math display">\[
+e_i = y_i - \hat{y}_i
+\tag{2}\]</span></span></p>
+<p>A residual is a <em>vertical</em> distance, measured in the units of the outcome (dollars per hour). A positive residual means the worker earns <strong>more</strong> than the line predicts. A negative residual means they earn <strong>less</strong>.</p>
+<p>Here are all five workers under the candidate line:</p>
+<table class="caption-top table">
+<caption>Residuals for the candidate line <span class="math inline">\(\hat{y} = -8 + 2x\)</span></caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\hat{y}_i = -8 + 2x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_i^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">−2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">−2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A sixth worker has 15 years of schooling and earns $21 per hour. What does the candidate line predict for this worker? What is the residual?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The prediction is <span class="math inline">\(-8 + 2(15) = 22\)</span>. The residual is <span class="math inline">\(21 - 22 = -1\)</span>: this worker earns one dollar less than the line predicts.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Interpreting this line
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The slope says that, along this line, a worker with one more year of schooling is <em>predicted</em> to earn two dollars more per hour.</p>
+<p>That is a statement about how the line sorts these workers. It is not a claim that giving one particular worker another year of school would raise <em>their</em> wage by two dollars.</p>
+<p>The intercept predicts a wage of <span class="math inline">\(-8\)</span> dollars at zero years of schooling. That is not a plausible wage, but zero lies far outside our data (10 to 18 years). Here the intercept simply positions the line.</p>
+</div>
+</div>
+</section>
+<section id="why-not-just-add-up-the-residuals" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-just-add-up-the-residuals">Why not just add up the residuals?</h2>
+<p>The most natural score for a line is the total of its residuals. Consider a different candidate: ignore schooling entirely and predict the same wage for everyone, <span class="math inline">\(\hat{y}_i = 19\)</span>.</p>
+<p>Its residuals are <span class="math inline">\(-7, -5, 1, 3, 8\)</span>.</p>
+<p>They add up to <strong>zero</strong>. By the “sum of residuals” rule, this line is perfect, yet it ignores schooling altogether. Positive and negative misses cancel.</p>
+<p>We need a score that counts every miss as a cost. Squaring each residual does that, and the <strong>sum of squared residuals</strong> is</p>
+<p><span id="eq-ssr"><span class="math display">\[
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
+\tag{3}\]</span></span></p>
+<p>The notation matters: SSR is a <em>function of the line we choose</em>. Change <span class="math inline">\(b_0\)</span> or <span class="math inline">\(b_1\)</span> and every residual changes.</p>
+<p>Compare our three candidates:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Candidate line</th>
+<th style="text-align: center;">Sum of residuals</th>
+<th style="text-align: center;">SSR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\hat{y} = 19\)</span> (ignore schooling)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">148</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\hat{y} = -8 + 2x\)</span></td>
+<td style="text-align: center;">−5</td>
+<td style="text-align: center;">9</td>
+</tr>
+</tbody>
+</table>
+<p>By the SSR criterion, the second line is far better, which matches what our eyes told us. <strong>Ordinary least squares (OLS)</strong> chooses the intercept and slope that make <a href="#eq-ssr" class="quarto-xref">Equation&nbsp;3</a> as small as possible.</p>
+<p>Why squares, rather than another way to prevent cancellation?</p>
+<ul>
+<li><strong>No cancellation.</strong> Every squared miss is non-negative.</li>
+<li><strong>Big misses cost more.</strong> One miss of 4 costs 16, as much as sixteen misses of 1.</li>
+<li><strong>Calculus works.</strong> The squared criterion is smooth, so we can find its minimum with derivatives and obtain a formula.</li>
+</ul>
+<p>Absolute residuals would also avoid cancellation, but they define a different estimation problem with no simple closed form. It is a legitimate tool, just not the one we are building here.</p>
+</section>
+<section id="investigation-find-the-line-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="investigation-find-the-line-yourself">Investigation: find the line yourself</h2>
+<p>Before we derive anything, try to <em>be</em> the estimator. The applet below uses 20 simulated workers. These data are for learning only. They are not evidence about the actual return to schooling.</p>
+<p><a href="../applets/eyeball-ols.html?seed=123" class="btn btn-success" target="_blank" rel="noopener">Open the investigation in a new tab</a></p>
+<iframe class="applet-frame" src="../applets/eyeball-ols.html?seed=123" title="Interactive investigation: choose an intercept and slope to minimize squared residuals" loading="lazy">
+</iframe>
+<p><strong>Work through these in order, and write down your answers as you go.</strong></p>
+<ol type="1">
+<li><strong>Predict.</strong> Set the slope to 0. Which intercept will make the residuals sum to zero? Write your guess, then adjust the intercept until “Σ residuals” is close to 0. Record your intercept and the SSR.</li>
+<li><strong>Change one thing.</strong> Raise the slope to 1, then re-adjust the intercept so the residuals again sum to roughly zero. Record both numbers.</li>
+<li><strong>Repeat</strong> for slopes of 2, 3, and 4. Fill in the table below.</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Slope <span class="math inline">\(b_1\)</span></th>
+<th style="text-align: center;">Intercept that makes <span class="math inline">\(\sum e_i \approx 0\)</span></th>
+<th style="text-align: center;">SSR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li><strong>Explain.</strong> Every row has residuals that sum to about zero, yet the SSR differs. What does a zero residual sum tell you, and what does it <em>not</em> tell you?</li>
+<li><strong>Read the lower chart.</strong> Set the chart to “Vary slope.” Move your slope until the red tangent is flat. Then switch to “Vary intercept.” Is it still flat? Why not?</li>
+<li><strong>Alternate</strong> between the two until the tangent is flat in <em>both</em> views.</li>
+<li><strong>Reveal</strong> the OLS line. Compare it to yours. Does the green line pass through <span class="math inline">\((\bar{x}, \bar{y})\)</span>? Does your intercept in step 2 match <span class="math inline">\(\bar{y} - b_1\bar{x}\)</span>?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A note about the red squares
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each square visualizes one squared residual at the current plot scale. Squares can overlap or extend past the plotting window, so their visible area is not an exact way to compute SSR. Use the numerical readout for that.</p>
+</div>
+</div>
+</section>
+<section id="the-calculus-we-need" class="level2">
+<h2 class="anchored" data-anchor-id="the-calculus-we-need">The calculus we need</h2>
+<p>The sliders turn estimation into a search. Calculus replaces the search with a condition that identifies the answer. We need only four ideas.</p>
+<p><strong>The power rule.</strong> For any number <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+\frac{d}{dx}\, x^n = n x^{n-1}.
+\]</span></p>
+<p>For example, <span class="math inline">\(\frac{d}{dx}x^2 = 2x\)</span>.</p>
+<p><strong>The chain rule.</strong> When a function sits inside another function, differentiate the outside, then multiply by the derivative of the inside:</p>
+<p><span class="math display">\[
+\frac{d}{dx}\, f\big(g(x)\big) = f'\big(g(x)\big)\cdot g'(x).
+\]</span></p>
+<p>For example, with <span class="math inline">\(f(u) = u^2\)</span> and <span class="math inline">\(g(b) = y - bx\)</span>:</p>
+<p><span class="math display">\[
+\frac{d}{db}\,(y - bx)^2 = 2(y - bx)\cdot(-x).
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Which symbol is the variable?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In a regression, the data <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span> are <strong>fixed numbers</strong>. The things we vary are the <strong>coefficients</strong> <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>. When we differentiate SSR, we differentiate with respect to <span class="math inline">\(b_0\)</span> or <span class="math inline">\(b_1\)</span>, never with respect to <span class="math inline">\(x\)</span>.</p>
+</div>
+</div>
+<p><strong>Sums.</strong> The derivative of a sum is the sum of the derivatives, and constants factor out. Therefore, derivatives can pass through <span class="math inline">\(\sum\)</span>.</p>
+<p><strong>Partial derivatives.</strong> SSR depends on <em>two</em> coefficients. A partial derivative, written <span class="math inline">\(\partial\,\text{SSR}/\partial b_1\)</span>, changes one coefficient and holds the other fixed. That is exactly what moving one slider does.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why a flat tangent means the bottom
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fix one coefficient and treat SSR as a function of the other. It is a quadratic whose squared term has a positive coefficient, so it is an upward-opening bowl. A bowl has exactly one flat spot, and it is the bottom.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Differentiate <span class="math inline">\((5 - 3b)^2\)</span> with respect to <span class="math inline">\(b\)</span>. At what value of <span class="math inline">\(b\)</span> is the derivative zero?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>By the chain rule, the derivative is <span class="math inline">\(2(5 - 3b)(-3) = -6(5 - 3b)\)</span>. It equals zero when <span class="math inline">\(5 - 3b = 0\)</span>, so <span class="math inline">\(b = 5/3\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="warm-up-the-best-single-number" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-the-best-single-number">Warm-up: the best single number</h2>
+<p>Before fitting a line, ask a simpler question. If you could predict every worker’s wage with <strong>one</strong> number <span class="math inline">\(a\)</span>, which would minimize the sum of squared misses?</p>
+<p><span class="math display">\[
+\text{SSR}(a) = \sum_{i=1}^{n} (y_i - a)^2.
+\]</span></p>
+<p>Using the chain rule and then the sum rule,</p>
+<p><span class="math display">\[
+\frac{d\,\text{SSR}}{da} = -2\sum_{i=1}^{n}(y_i - a).
+\]</span></p>
+<p>Set this equal to zero and divide by <span class="math inline">\(-2\)</span>:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} y_i - n a = 0
+\quad\Longrightarrow\quad
+a = \frac{1}{n}\sum_{i=1}^{n} y_i = \bar{y}.
+\]</span></p>
+<p><strong>The sample mean is the least-squares prediction when you ignore <span class="math inline">\(x\)</span>.</strong> For our five workers, <span class="math inline">\(\bar{y} = 19\)</span>, which is the flat line from earlier, with SSR of 148. Now we let the prediction depend on schooling.</p>
+</section>
+<section id="deriving-the-ols-estimates" class="level2">
+<h2 class="anchored" data-anchor-id="deriving-the-ols-estimates">Deriving the OLS estimates</h2>
+<p><strong>Step 1: differentiate with respect to each coefficient.</strong> Using the chain rule, with the inside function <span class="math inline">\(y_i - b_0 - b_1x_i\)</span>:</p>
+<p><span class="math display">\[
+\frac{\partial\,\text{SSR}}{\partial b_0}
+= -2\sum_{i=1}^{n}\left(y_i - b_0 - b_1x_i\right)
+\]</span></p>
+<p><span class="math display">\[
+\frac{\partial\,\text{SSR}}{\partial b_1}
+= -2\sum_{i=1}^{n}x_i\left(y_i - b_0 - b_1x_i\right)
+\]</span></p>
+<p><strong>Step 2: set both equal to zero.</strong> At the solution, which we denote with hats, and recognizing the term in parentheses as the residual <span class="math inline">\(\hat{e}_i\)</span>:</p>
+<p><span id="eq-foc"><span class="math display">\[
+\sum_{i=1}^{n}\hat{e}_i = 0
+\qquad\text{and}\qquad
+\sum_{i=1}^{n}x_i\hat{e}_i = 0.
+\tag{4}\]</span></span></p>
+<p>These are called the <strong>first-order conditions</strong>, or <em>normal equations</em>. You were looking for exactly these when you tried to flatten both tangents in the applet.</p>
+<p><strong>Step 3: solve.</strong> The first condition says <span class="math inline">\(\sum y_i - n\hat{\beta}_0 - \hat{\beta}_1\sum x_i = 0\)</span>. Dividing by <span class="math inline">\(n\)</span> gives</p>
+<p><span id="eq-intercept"><span class="math display">\[
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}.
+\tag{5}\]</span></span></p>
+<p>Substitute this into the second condition:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}x_i\left(y_i - \bar{y} + \hat{\beta}_1\bar{x} - \hat{\beta}_1x_i\right) = 0
+\;\Longrightarrow\;
+\sum_{i=1}^{n}x_i(y_i - \bar{y}) = \hat{\beta}_1\sum_{i=1}^{n}x_i(x_i - \bar{x}).
+\]</span></p>
+<p>Two facts about deviations from a mean simplify both sides, because <span class="math inline">\(\sum(y_i - \bar{y}) = 0\)</span> and <span class="math inline">\(\sum(x_i - \bar{x}) = 0\)</span>:</p>
+<p><span class="math display">\[
+\sum x_i(y_i - \bar{y}) = \sum (x_i - \bar{x})(y_i - \bar{y})
+\qquad
+\sum x_i(x_i - \bar{x}) = \sum (x_i - \bar{x})^2.
+\]</span></p>
+<p>Therefore</p>
+<p><span id="eq-slope"><span class="math display">\[
+\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}.
+\tag{6}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Read the formula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The numerator measures how schooling and wages move together around their means. The denominator measures how spread out schooling is.</p>
+<p>If every worker had the same schooling, the denominator would be zero and the slope would be undefined. <strong>You cannot estimate how <span class="math inline">\(y\)</span> changes with <span class="math inline">\(x\)</span> if <span class="math inline">\(x\)</span> never changes.</strong></p>
+</div>
+</div>
+</section>
+<section id="a-worked-example" class="level2">
+<h2 class="anchored" data-anchor-id="a-worked-example">A worked example</h2>
+<p>Apply the formulas to the five workers. The means are <span class="math inline">\(\bar{x} = 14\)</span> and <span class="math inline">\(\bar{y} = 19\)</span>.</p>
+<table class="caption-top table">
+<caption>Computing the OLS slope by hand</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i - \bar{y}\)</span></th>
+<th style="text-align: center;">Product</th>
+<th style="text-align: center;"><span class="math inline">\((x_i - \bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">−4</td>
+<td style="text-align: center;">−7</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">−2</td>
+<td style="text-align: center;">−5</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Sum</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>76</strong></td>
+<td style="text-align: center;"><strong>40</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\hat{\beta}_1 = \frac{76}{40} = 1.9
+\qquad
+\hat{\beta}_0 = 19 - 1.9(14) = -7.6.
+\]</span></p>
+<p>The fitted line is <span class="math inline">\(\hat{y} = -7.6 + 1.9x\)</span>. Its residuals are <span class="math inline">\(0.6,\ -1.2,\ 1.0,\ -0.8,\ 0.4\)</span>, and its SSR is <span class="math inline">\(3.6\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Line</th>
+<th style="text-align: center;">SSR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ignore schooling: <span class="math inline">\(\hat{y} = 19\)</span></td>
+<td style="text-align: center;">148</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Candidate: <span class="math inline">\(\hat{y} = -8 + 2x\)</span></td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OLS: <span class="math inline">\(\hat{y} = -7.6 + 1.9x\)</span></strong></td>
+<td style="text-align: center;"><strong>3.6</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Verify it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Check that the OLS residuals satisfy both conditions in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a>. Do they sum to zero? Does <span class="math inline">\(\sum x_i\hat{e}_i\)</span> equal zero?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The residuals sum to <span class="math inline">\(0.6 - 1.2 + 1.0 - 0.8 + 0.4 = 0\)</span>. And <span class="math inline">\(10(0.6) + 12(-1.2) + 14(1.0) + 16(-0.8) + 18(0.4) = 6 - 14.4 + 14 - 12.8 + 7.2 = 0\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="interpreting-the-estimates" class="level2">
+<h2 class="anchored" data-anchor-id="interpreting-the-estimates">Interpreting the estimates</h2>
+<p><strong>Slope.</strong> Among these five workers, the fitted line associates one additional year of schooling with $1.90 higher hourly wages. The units are <em>dollars per hour, per year of schooling</em>. Always state them.</p>
+<p><strong>Intercept.</strong> The fitted wage at zero years is <span class="math inline">\(-\$7.60\)</span>. Zero is far outside our data, so the intercept is best read as the number that positions the line, not as a prediction about anyone.</p>
+<p><strong>Where the line sits.</strong> <a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a> can be rearranged as <span class="math inline">\(\bar{y} = \hat{\beta}_0 + \hat{\beta}_1\bar{x}\)</span>. The OLS line always passes through the point of means, the green cross in the applet.</p>
+</section>
+<section id="what-the-ols-rule-guarantees-and-what-it-does-not" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-ols-rule-guarantees-and-what-it-does-not">What the OLS rule guarantees, and what it does not</h2>
+<p>Some features are <strong>algebraic</strong>. They follow from the first-order conditions for <em>any</em> sample in which <span class="math inline">\(x\)</span> varies and the model includes an intercept:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">Why it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Residuals sum to zero</td>
+<td style="text-align: left;">First condition in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals are uncorrelated with <span class="math inline">\(x\)</span> in the sample</td>
+<td style="text-align: left;">Second condition in <a href="#eq-foc" class="quarto-xref">Equation&nbsp;4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The line passes through <span class="math inline">\((\bar{x}, \bar{y})\)</span></td>
+<td style="text-align: left;"><a href="#eq-intercept" class="quarto-xref">Equation&nbsp;5</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The average fitted value equals <span class="math inline">\(\bar{y}\)</span></td>
+<td style="text-align: left;">Follows from residuals summing to zero</td>
+</tr>
+</tbody>
+</table>
+<p>These are facts about <em>arithmetic</em>. They hold even if the line is a poor description of the data.</p>
+<p>Other things we might hope for are <strong>not</strong> guaranteed by the rule:</p>
+<ul>
+<li>That <span class="math inline">\(\hat{\beta}_1\)</span> equals the true slope in the population we care about.</li>
+<li>That the slope shows what <em>would happen</em> if we changed someone’s schooling.</li>
+<li>That the estimate is precise.</li>
+<li>That a straight line is an appropriate summary outside our data.</li>
+</ul>
+<p>Each of these requires <em>assumptions</em> about how the data were generated. They are the subject of the next several chapters. Notice the difference: OLS tells you how an estimate is <strong>computed</strong>. It does not tell you what the estimate <strong>means</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Looking ahead to the lab
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In Stata, one line will reproduce everything we derived by hand:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> wage schooling</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In lab, you will confirm that Stata reports the same slope, intercept, and SSR, then compute the residuals yourself.</p>
+</div>
+</div>
+</section>
+<section id="before-the-next-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-the-next-class">Before the next class</h2>
+<ol type="1">
+<li>Using the five-worker data, compute SSR for the candidate line <span class="math inline">\(\hat{y} = -6 + 1.8x\)</span>. Is it larger or smaller than 3.6? Could it be smaller? Why or why not?</li>
+<li>A friend says, “My line’s residuals sum to zero, so it must be the OLS line.” Use the flat line <span class="math inline">\(\hat{y} = 19\)</span> to explain why this reasoning fails.</li>
+<li>Suppose one residual doubles in size and nothing else changes. By what factor does its contribution to SSR change?</li>
+<li>Explain, without formulas, why the OLS slope cannot be computed when every worker has the same schooling.</li>
+<li>A newspaper writes: “A regression shows each year of school raises wages by $1.90.” Rewrite the sentence so it states only what the evidence supports.</li>
+</ol>
+<div class="chapter-close">
+<p><strong>The essential idea:</strong> OLS is a rule for choosing a line: minimize the sum of squared residuals. Understanding the rule is the beginning of an empirical argument, not the end.</p>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
