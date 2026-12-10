@@ -136,7 +136,11 @@ They add up to **zero**. By the "sum of residuals" rule, this line is perfect,
 yet it ignores schooling altogether. Positive and negative misses cancel.
 
 We need a score that counts every miss as a cost. Squaring each residual does that,
-and the **sum of squared residuals** is
+and the **sum of squared residuals** for a given choice of $b_0$ and $b_1$ is
+
+$$
+\text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2 
+$$
 
 $$
 \text{SSR}(b_0, b_1) = \sum_{i=1}^{n} \left(y_i - b_0 - b_1 x_i\right)^2
@@ -224,7 +228,7 @@ $$
 \frac{d}{dx}\, x^n = n x^{n-1}.
 $$
 
-For example, $\frac{d}{dx}x^2 = 2x$.
+For example, $\frac{d}{dx}x^2 = 2x^1 = 2x$.
 
 **The chain rule.** When a function sits inside another function, differentiate the
 outside, then multiply by the derivative of the inside:
