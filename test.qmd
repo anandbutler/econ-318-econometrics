@@ -1,5 +1,0 @@
----
-title: Test
----
-
-A plain paragraph.
