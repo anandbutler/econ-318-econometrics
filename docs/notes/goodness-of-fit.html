@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Total variation, sums of squares, R-squared, and what goodness of fit cannot tell us.">
+
+<title>How well does the line fit? – Econometrics, in Practice</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/fitting-a-line.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-18a3e7b029013f5c86a1ef084b1d5316.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Econometrics, in Practice</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../notes/fitting-a-line.html" aria-current="page"> 
+<span class="menu-text">Course notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/fitting-a-line.html">The regression toolkit</a></li><li class="breadcrumb-item"><a href="../notes/goodness-of-fit.html">02 · Goodness of fit</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">The regression toolkit</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/fitting-a-line.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01 · Fitting a line</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/goodness-of-fit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">02 · Goodness of fit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-best-line-is-not-necessarily-a-good-line" id="toc-a-best-line-is-not-necessarily-a-good-line" class="nav-link active" data-scroll-target="#a-best-line-is-not-necessarily-a-good-line">A best line is not necessarily a good line</a></li>
+  <li><a href="#our-benchmark-predict-the-mean" id="toc-our-benchmark-predict-the-mean" class="nav-link" data-scroll-target="#our-benchmark-predict-the-mean">Our benchmark: predict the mean</a></li>
+  <li><a href="#one-deviation-two-pieces" id="toc-one-deviation-two-pieces" class="nav-link" data-scroll-target="#one-deviation-two-pieces">One deviation, two pieces</a></li>
+  <li><a href="#three-sums-of-squares" id="toc-three-sums-of-squares" class="nav-link" data-scroll-target="#three-sums-of-squares">Three sums of squares</a></li>
+  <li><a href="#r-squared-improvement-over-the-benchmark" id="toc-r-squared-improvement-over-the-benchmark" class="nav-link" data-scroll-target="#r-squared-improvement-over-the-benchmark">R-squared: improvement over the benchmark</a>
+  <ul class="collapse">
+  <li><a href="#why-is-it-between-zero-and-one" id="toc-why-is-it-between-zero-and-one" class="nav-link" data-scroll-target="#why-is-it-between-zero-and-one">Why is it between zero and one?</a></li>
+  </ul></li>
+  <li><a href="#why-raw-ssr-is-not-enough" id="toc-why-raw-ssr-is-not-enough" class="nav-link" data-scroll-target="#why-raw-ssr-is-not-enough">Why raw SSR is not enough</a></li>
+  <li><a href="#what-fit-cannot-tell-us" id="toc-what-fit-cannot-tell-us" class="nav-link" data-scroll-target="#what-fit-cannot-tell-us">What fit cannot tell us</a></li>
+  <li><a href="#reading-stata-output" id="toc-reading-stata-output" class="nav-link" data-scroll-target="#reading-stata-output">Reading Stata output</a></li>
+  <li><a href="#before-the-next-class" id="toc-before-the-next-class" class="nav-link" data-scroll-target="#before-the-next-class">Before the next class</a></li>
+  <li><a href="#looking-ahead" id="toc-looking-ahead" class="nav-link" data-scroll-target="#looking-ahead">Looking ahead</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/fitting-a-line.html">The regression toolkit</a></li><li class="breadcrumb-item"><a href="../notes/goodness-of-fit.html">02 · Goodness of fit</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">How well does the line fit?</h1>
+<p class="subtitle lead">Comparing regression with the simplest possible prediction.</p>
+</div>
+
+<div>
+  <div class="description">
+    Total variation, sums of squares, R-squared, and what goodness of fit cannot tell us.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="chapter-kicker">
+<p>Chapter 2 · The regression toolkit</p>
+</div>
+<div class="learning-goals">
+<p><strong>By the end of this chapter you should be able to:</strong></p>
+<ul>
+<li>Explain why predicting the sample mean is a useful benchmark.</li>
+<li>Separate an observation’s deviation from the mean into a fitted deviation and a residual.</li>
+<li>Calculate and interpret TSS, ESS, SSR, and R-squared.</li>
+<li>Explain why the OLS sums-of-squares decomposition holds when an intercept is included.</li>
+<li>Distinguish fit from causation, precision, and prediction for new observations.</li>
+<li>Identify the corresponding quantities in Stata output.</li>
+</ul>
+</div>
+<p><a href="../notes/fitting-a-line.html">← Chapter 1: How do we choose a regression line?</a></p>
+<section id="a-best-line-is-not-necessarily-a-good-line" class="level2">
+<h2 class="anchored" data-anchor-id="a-best-line-is-not-necessarily-a-good-line">A best line is not necessarily a good line</h2>
+<p>OLS chooses the intercept and slope that minimize the sum of squared residuals. But even the best straight line can miss the observations badly.</p>
+<p>Our next question is:</p>
+<blockquote class="blockquote">
+<p>How much does using schooling improve our description of wages, compared with ignoring schooling altogether?</p>
+</blockquote>
+<p>For now we evaluate <strong>fit in the sample used to estimate the line</strong>. Predicting outcomes for new workers is a separate task.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pause and predict
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two researchers report residual sums of squares of 100 and 1,000. Can you immediately conclude that the first regression fits better?</p>
+<p>Consider the outcome’s units, the number of observations, and the amount of outcome variation in each sample.</p>
+</div>
+</div>
+</section>
+<section id="our-benchmark-predict-the-mean" class="level2">
+<h2 class="anchored" data-anchor-id="our-benchmark-predict-the-mean">Our benchmark: predict the mean</h2>
+<p>Return to the five simulated workers from Chapter 1:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Worker</th>
+<th style="text-align: right;">Schooling</th>
+<th style="text-align: right;">Actual wage</th>
+<th style="text-align: right;">OLS fitted wage</th>
+<th style="text-align: right;">OLS residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11.40</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">15.20</td>
+<td style="text-align: right;">−1.20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22.80</td>
+<td style="text-align: right;">−0.80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">26.60</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+</tbody>
+</table>
+<p>Wages are in dollars per hour. Mean schooling is 14 years, mean wage is 19, and the OLS line has intercept −7.60 and slope 1.90.</p>
+<p>If we ignore schooling and give everyone the same prediction, the least-squares choice is the <strong>sample mean</strong>, as we proved in Chapter 1.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Worker</th>
+<th style="text-align: right;">Actual wage</th>
+<th style="text-align: right;">Mean-only prediction</th>
+<th style="text-align: right;">Deviation</th>
+<th style="text-align: right;">Squared deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">−7</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">−5</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>148</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>total sum of squares (TSS)</strong> adds the squared deviations of actual outcomes from their sample mean:</p>
+<p><math display="block"><mrow><mi>TSS</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></p>
+<p><strong>TSS is the squared prediction error of the mean-only benchmark.</strong> Here TSS = 148.</p>
+</section>
+<section id="one-deviation-two-pieces" class="level2">
+<h2 class="anchored" data-anchor-id="one-deviation-two-pieces">One deviation, two pieces</h2>
+<p>Add and subtract the fitted value. This does not change the original expression:</p>
+<p><math display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>=</mo><mo>(</mo><msub><mover><mi>y</mi><mo><sup><mi>i</mi><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo><mo>+</mo><msub><mover><mi>e</mi><mo></mo></mover></msub></sup></mo></mover><mi>i</mi></msub></mrow></math></p>
+<p>In words:</p>
+<p><strong>Actual deviation = fitted deviation + residual.</strong></p>
+<p>For worker 1:</p>
+<pre class="text"><code>12 − 19 = (11.40 − 19) + (12 − 11.40)
+     −7 = −7.60 + 0.60
+     −7 = −7</code></pre>
+<p>The fitted wage lies 7.60 below the mean. The actual wage is 0.60 above that fitted wage, putting the actual observation 7 below the mean.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Repeat this calculation for worker 5. Identify all three quantities.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The actual deviation is 27 − 19 = 8. The fitted deviation is 26.60 − 19 = 7.60. The residual is 27 − 26.60 = 0.40. Thus 8 = 7.60 + 0.40.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="three-sums-of-squares" class="level2">
+<h2 class="anchored" data-anchor-id="three-sums-of-squares">Three sums of squares</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">What we square and add</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>TSS: total sum of squares</strong></td>
+<td style="text-align: left;">Actual outcome minus sample mean</td>
+<td style="text-align: left;">Total variation around the mean</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ESS: explained sum of squares</strong></td>
+<td style="text-align: left;">Fitted outcome minus sample mean</td>
+<td style="text-align: left;">Variation captured by fitted values</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SSR: sum of squared residuals</strong></td>
+<td style="text-align: left;">Actual outcome minus fitted outcome</td>
+<td style="text-align: left;">Variation remaining in residuals</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Two terminology cautions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Explained does not mean caused.</strong> It means accounted for by the fitted values.</p>
+<p>We use <strong>SSR for residuals</strong>, as in Chapter 1. Other sources use SSR for regression variation and SSE for residual variation. Read definitions, not just abbreviations. Stata uses the labels <strong>Model</strong>, <strong>Residual</strong>, and <strong>Total</strong>.</p>
+</div>
+</div>
+<p>Calculate each contribution:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Worker</th>
+<th style="text-align: right;">Actual deviation squared</th>
+<th style="text-align: right;">Fitted deviation squared</th>
+<th style="text-align: right;">Residual squared</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">57.76</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">14.44</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">14.44</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">57.76</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>148.00</strong></td>
+<td style="text-align: right;"><strong>144.40</strong></td>
+<td style="text-align: right;"><strong>3.60</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For OLS with an intercept, the totals satisfy:</p>
+<p><math display="block"><mrow><mi>TSS</mi><mo>=</mo><mi>ESS</mi><mo>+</mo><mi>SSR</mi></mrow></math></p>
+<p>Here, 148 = 144.40 + 3.60.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The totals add up—not individual rows
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For worker 1, 49 does not equal 57.76 + 0.36. Squaring the observation-level identity produces a cross-product term. Its <strong>sum</strong> vanishes under the OLS conditions, as the derivation below shows.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Show the algebra: why does the decomposition hold?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For readability, write Aᵢ for the fitted deviation from the mean. Throughout this derivation, Σ means add across all observations.</p>
+<p><strong>1. Start with the observation-level identity:</strong></p>
+<pre class="text"><code>Aᵢ = ŷᵢ − ȳ
+
+yᵢ − ȳ = Aᵢ + êᵢ</code></pre>
+<p><strong>2. Square both sides.</strong> Use (a + b)² = a² + 2ab + b²:</p>
+<pre class="text"><code>(yᵢ − ȳ)² = (Aᵢ + êᵢ)²
+           = Aᵢ² + 2Aᵢêᵢ + êᵢ²</code></pre>
+<p><strong>3. Add across observations:</strong></p>
+<pre class="text"><code>Σ(yᵢ − ȳ)² = Σ[Aᵢ² + 2Aᵢêᵢ + êᵢ²]
+             = ΣAᵢ² + Σ(2Aᵢêᵢ) + Σêᵢ²
+             = ΣAᵢ² + 2ΣAᵢêᵢ + Σêᵢ²
+
+TSS = ESS + 2ΣAᵢêᵢ + SSR</code></pre>
+<p>We must show that the middle term equals zero.</p>
+<p><strong>4. Use the fitted line and the fact that it passes through the sample means:</strong></p>
+<pre class="text"><code>ŷᵢ = β̂₀ + β̂₁xᵢ
+ȳ  = β̂₀ + β̂₁x̄
+
+Aᵢ = ŷᵢ − ȳ
+   = (β̂₀ + β̂₁xᵢ) − (β̂₀ + β̂₁x̄)
+   = β̂₀ + β̂₁xᵢ − β̂₀ − β̂₁x̄
+   = β̂₁xᵢ − β̂₁x̄
+   = β̂₁(xᵢ − x̄)</code></pre>
+<p><strong>5. Substitute into the cross-product sum:</strong></p>
+<pre class="text"><code>ΣAᵢêᵢ = Σ[β̂₁(xᵢ − x̄)êᵢ]
+       = β̂₁Σ[(xᵢ − x̄)êᵢ]
+       = β̂₁Σ[xᵢêᵢ − x̄êᵢ]
+       = β̂₁[Σxᵢêᵢ − Σx̄êᵢ]
+       = β̂₁[Σxᵢêᵢ − x̄Σêᵢ]</code></pre>
+<p>The estimated slope and sample mean do not vary across observations, so they can move outside their respective sums.</p>
+<p><strong>6. Apply the two OLS first-order conditions from Chapter 1:</strong></p>
+<pre class="text"><code>Σxᵢêᵢ = 0     and     Σêᵢ = 0
+
+ΣAᵢêᵢ = β̂₁[0 − x̄(0)]
+       = 0</code></pre>
+<p><strong>7. Return to the sum of squares:</strong></p>
+<pre class="text"><code>TSS = ESS + 2(0) + SSR
+    = ESS + SSR</code></pre>
+<p>This is an algebraic consequence of OLS with an intercept, not an assumption about causation. It does not generally hold for arbitrary candidate lines.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="r-squared-improvement-over-the-benchmark" class="level2">
+<h2 class="anchored" data-anchor-id="r-squared-improvement-over-the-benchmark">R-squared: improvement over the benchmark</h2>
+<p>Our fitted line leaves squared error of 3.60, compared with 148 for the mean-only benchmark. The fraction remaining is 3.60/148, or approximately 0.0243.</p>
+<p><strong>R-squared</strong> subtracts that remaining fraction from one:</p>
+<p><math display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>SSR</mi><mi>TSS</mi></mfrac><mo>=</mo><mfrac><mi>ESS</mi><mi>TSS</mi></mfrac></mrow></math></p>
+<p>For our sample:</p>
+<pre class="text"><code>R² = 1 − 3.60/148
+   ≈ 1 − 0.0243
+   ≈ 0.9757</code></pre>
+<p>Interpretation:</p>
+<blockquote class="blockquote">
+<p>Relative to predicting the mean wage for everyone, the fitted regression reduces the sum of squared prediction errors by about 97.6% in this sample.</p>
+</blockquote>
+<p>Equivalently, the fitted regression accounts for about 97.6% of the sample variation in hourly wages around their mean.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Not a percentage accuracy score
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This does not mean that 97.6% of workers have correctly predicted wages, that every prediction is within 2.4% of the actual wage, or that schooling causes 97.6% of wage differences.</p>
+<p>These simulated data are deliberately tidy. Such a high R-squared is not an expectation for real wage regressions.</p>
+</div>
+</div>
+<section id="why-is-it-between-zero-and-one" class="level3">
+<h3 class="anchored" data-anchor-id="why-is-it-between-zero-and-one">Why is it between zero and one?</h3>
+<p>For in-sample OLS with an intercept and a nonconstant outcome:</p>
+<ul>
+<li>SSR cannot be negative, because it is a sum of squares.</li>
+<li>The mean-only line is one available candidate, so the minimized SSR cannot exceed TSS.</li>
+</ul>
+<p>Therefore R-squared lies between zero and one. Zero means no improvement over the mean-only benchmark. One means a perfect fit to every observation.</p>
+<p>If the outcome is constant, TSS is zero and this formula is undefined. Regressions without an intercept and out-of-sample fit measures require separate care; the interpretation and bounds above do not automatically apply.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A regression has TSS = 200 and SSR = 50. Calculate ESS and R-squared. Interpret the result without saying “percent accurate.”</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>ESS = 200 − 50 = 150. R-squared = 1 − 50/200 = 0.75. The fitted regression reduces squared error by 75% relative to predicting the sample mean, in the estimation sample.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="why-raw-ssr-is-not-enough" class="level2">
+<h2 class="anchored" data-anchor-id="why-raw-ssr-is-not-enough">Why raw SSR is not enough</h2>
+<p>Convert the same wages from dollars to cents. Every residual becomes 100 times as large numerically, and every squared residual becomes 10,000 times as large. Both SSR and TSS are multiplied by 10,000. Their ratio, and therefore R-squared, remains unchanged.</p>
+<p>This does not make all comparisons of R-squared meaningful. Different outcomes, samples, and transformations can imply different questions. For example, wages and log wages are different outcomes: their R-squared values describe variation on different scales.</p>
+</section>
+<section id="what-fit-cannot-tell-us" class="level2">
+<h2 class="anchored" data-anchor-id="what-fit-cannot-tell-us">What fit cannot tell us</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Does high R-squared answer it?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Does the fitted line account for much of this sample’s squared variation?</td>
+<td style="text-align: left;">Yes: this is what the measure describes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Would changing schooling cause wages to change?</td>
+<td style="text-align: left;">No: that requires a credible causal argument.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Would another sample give a similar estimated slope?</td>
+<td style="text-align: left;">Not by itself: we need sampling theory and measures of uncertainty.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Will the line predict new workers well?</td>
+<td style="text-align: left;">Not by itself: in-sample fit is not out-of-sample validation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Is a straight line an adequate description?</td>
+<td style="text-align: left;">Not by itself: inspect the data and residual patterns.</td>
+</tr>
+</tbody>
+</table>
+<p>A low R-squared also does not automatically make a slope economically unimportant. Individual outcomes can be difficult to predict even when a particular relationship matters.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Discuss with a partner
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>One researcher says, “Our R-squared is 0.95, so our estimate must be causal.” Another says, “Our R-squared is 0.10, so our slope is not worth interpreting.” What information would you request before accepting either conclusion?</p>
+</div>
+</div>
+</section>
+<section id="reading-stata-output" class="level2">
+<h2 class="anchored" data-anchor-id="reading-stata-output">Reading Stata output</h2>
+<p>For the five-worker data, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> wage schooling</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Find these entries in the <strong>SS</strong> column:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stata row</th>
+<th style="text-align: left;">Our notation</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Model</td>
+<td style="text-align: left;">ESS</td>
+<td style="text-align: right;">144.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residual</td>
+<td style="text-align: left;">SSR</td>
+<td style="text-align: right;">3.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">TSS</td>
+<td style="text-align: right;">148.00</td>
+</tr>
+</tbody>
+</table>
+<p>Also find <strong>Number of obs = 5</strong> and <strong>R-squared ≈ 0.9757</strong>.</p>
+<p>We leave adjusted R-squared, Root MSE, F-tests, standard errors, and p-values for later. You do not need to understand every entry at once.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Optional verification in Stata
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Immediately after estimating the regression:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>* Inspect stored regression results.</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"ESS = "</span> <span class="fu">e</span>(mss)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"SSR = "</span> <span class="fu">e</span>(rss)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"TSS = "</span> <span class="fu">e</span>(tss)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"R-squared = "</span> <span class="fu">e</span>(r2)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>* Verify the <span class="kw">two</span> identities.</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"ESS + SSR = "</span> <span class="fu">e</span>(mss) + <span class="fu">e</span>(rss)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"1 - SSR/TSS = "</span> 1 - <span class="fu">e</span>(rss)/<span class="fu">e</span>(tss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Another estimation command can replace these stored results, so run these checks immediately after this regression.</p>
+</div>
+</div>
+</section>
+<section id="before-the-next-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-the-next-class">Before the next class</h2>
+<ol type="1">
+<li>Verify the fitted deviation squared for worker 2. Explain why the squared pieces need not add up for an individual observation.</li>
+<li>A regression has TSS = 400 and SSR = 160. Calculate ESS and R-squared and interpret the result.</li>
+<li>Why can we not derive the decomposition simply by squaring the two pieces and omitting their cross-product? Explain why the sum of cross-products vanishes here.</li>
+<li>Convert wages from dollars to cents. How do the estimated slope, SSR, TSS, and R-squared change?</li>
+<li>Explain why SSR = 10 does not necessarily describe a more useful regression than SSR = 100.</li>
+<li>Rewrite: “Schooling explains 97.6% of wages, proving that schooling raises pay.” Specify the sample and the variation being described.</li>
+</ol>
+<div class="chapter-close">
+<p><strong>The essential idea:</strong> R-squared measures how much OLS improves sample fit relative to predicting the mean. It summarizes one feature of the evidence—not the credibility of the entire empirical argument.</p>
+</div>
+</section>
+<section id="looking-ahead" class="level2">
+<h2 class="anchored" data-anchor-id="looking-ahead">Looking ahead</h2>
+<p>So far we have treated the observations as a fixed dataset. Next we ask where the sample came from and what its fitted line can tell us about a larger population. That takes us from sample arithmetic to the statistical model of regression.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/fitting-a-line.html" class="pagination-link" aria-label="01 · Fitting a line">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">01 · Fitting a line</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Econometrics, in Practice · Anand Butler</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Question → Model → Evidence → Argument</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

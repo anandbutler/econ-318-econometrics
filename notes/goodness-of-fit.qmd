@@ -1,0 +1,331 @@
+---
+title: "How well does the line fit?"
+subtitle: "Comparing regression with the simplest possible prediction."
+description: "Total variation, sums of squares, R-squared, and what goodness of fit cannot tell us."
+---
+
+::: {.chapter-kicker}
+Chapter 2 · The regression toolkit
+:::
+
+::: {.learning-goals}
+**By the end of this chapter you should be able to:**
+
+- Explain why predicting the sample mean is a useful benchmark.
+- Separate an observation's deviation from the mean into a fitted deviation and a residual.
+- Calculate and interpret TSS, ESS, SSR, and R-squared.
+- Explain why the OLS sums-of-squares decomposition holds when an intercept is included.
+- Distinguish fit from causation, precision, and prediction for new observations.
+- Identify the corresponding quantities in Stata output.
+:::
+
+[← Chapter 1: How do we choose a regression line?](fitting-a-line.qmd)
+
+## A best line is not necessarily a good line
+
+OLS chooses the intercept and slope that minimize the sum of squared residuals. But even the best straight line can miss the observations badly.
+
+Our next question is:
+
+> How much does using schooling improve our description of wages, compared with ignoring schooling altogether?
+
+For now we evaluate **fit in the sample used to estimate the line**. Predicting outcomes for new workers is a separate task.
+
+::: {.callout-tip title="Pause and predict"}
+Two researchers report residual sums of squares of 100 and 1,000. Can you immediately conclude that the first regression fits better?
+
+Consider the outcome's units, the number of observations, and the amount of outcome variation in each sample.
+:::
+
+## Our benchmark: predict the mean
+
+Return to the five simulated workers from Chapter 1:
+
+| Worker | Schooling | Actual wage | OLS fitted wage | OLS residual |
+|:---:|---:|---:|---:|---:|
+| 1 | 10 | 12 | 11.40 | 0.60 |
+| 2 | 12 | 14 | 15.20 | −1.20 |
+| 3 | 14 | 20 | 19.00 | 1.00 |
+| 4 | 16 | 22 | 22.80 | −0.80 |
+| 5 | 18 | 27 | 26.60 | 0.40 |
+
+Wages are in dollars per hour. Mean schooling is 14 years, mean wage is 19, and the OLS line has intercept −7.60 and slope 1.90.
+
+If we ignore schooling and give everyone the same prediction, the least-squares choice is the **sample mean**, as we proved in Chapter 1.
+
+| Worker | Actual wage | Mean-only prediction | Deviation | Squared deviation |
+|:---:|---:|---:|---:|---:|
+| 1 | 12 | 19 | −7 | 49 |
+| 2 | 14 | 19 | −5 | 25 |
+| 3 | 20 | 19 | 1 | 1 |
+| 4 | 22 | 19 | 3 | 9 |
+| 5 | 27 | 19 | 8 | 64 |
+| **Total** | | | **0** | **148** |
+
+The **total sum of squares (TSS)** adds the squared deviations of actual outcomes from their sample mean:
+
+<math display="block"><mrow><mi>TSS</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+
+**TSS is the squared prediction error of the mean-only benchmark.** Here TSS = 148.
+
+## One deviation, two pieces
+
+Add and subtract the fitted value. This does not change the original expression:
+
+<math display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>=</mo><mo>(</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo><mo>+</mo><msub><mover><mi>e</mi><mo>^</mo></mover><mi>i</mi></msub></mrow></math>
+
+In words:
+
+**Actual deviation = fitted deviation + residual.**
+
+For worker 1:
+
+```text
+12 − 19 = (11.40 − 19) + (12 − 11.40)
+     −7 = −7.60 + 0.60
+     −7 = −7
+```
+
+The fitted wage lies 7.60 below the mean. The actual wage is 0.60 above that fitted wage, putting the actual observation 7 below the mean.
+
+::: {.callout-note title="Check your understanding"}
+Repeat this calculation for worker 5. Identify all three quantities.
+:::
+
+::: {.callout-tip collapse="true" title="Check your answer"}
+The actual deviation is 27 − 19 = 8. The fitted deviation is 26.60 − 19 = 7.60. The residual is 27 − 26.60 = 0.40. Thus 8 = 7.60 + 0.40.
+:::
+
+## Three sums of squares
+
+| Quantity | What we square and add | Meaning |
+|:---|:---|:---|
+| **TSS: total sum of squares** | Actual outcome minus sample mean | Total variation around the mean |
+| **ESS: explained sum of squares** | Fitted outcome minus sample mean | Variation captured by fitted values |
+| **SSR: sum of squared residuals** | Actual outcome minus fitted outcome | Variation remaining in residuals |
+
+::: {.callout-warning title="Two terminology cautions"}
+**Explained does not mean caused.** It means accounted for by the fitted values.
+
+We use **SSR for residuals**, as in Chapter 1. Other sources use SSR for regression variation and SSE for residual variation. Read definitions, not just abbreviations. Stata uses the labels **Model**, **Residual**, and **Total**.
+:::
+
+Calculate each contribution:
+
+| Worker | Actual deviation squared | Fitted deviation squared | Residual squared |
+|:---:|---:|---:|---:|
+| 1 | 49 | 57.76 | 0.36 |
+| 2 | 25 | 14.44 | 1.44 |
+| 3 | 1 | 0.00 | 1.00 |
+| 4 | 9 | 14.44 | 0.64 |
+| 5 | 64 | 57.76 | 0.16 |
+| **Sum** | **148.00** | **144.40** | **3.60** |
+
+For OLS with an intercept, the totals satisfy:
+
+<math display="block"><mrow><mi>TSS</mi><mo>=</mo><mi>ESS</mi><mo>+</mo><mi>SSR</mi></mrow></math>
+
+Here, 148 = 144.40 + 3.60.
+
+::: {.callout-important title="The totals add up—not individual rows"}
+For worker 1, 49 does not equal 57.76 + 0.36. Squaring the observation-level identity produces a cross-product term. Its **sum** vanishes under the OLS conditions, as the derivation below shows.
+:::
+
+:::: {.callout-tip collapse="true" title="Show the algebra: why does the decomposition hold?"}
+
+For readability, write Aᵢ for the fitted deviation from the mean. Throughout this derivation, Σ means add across all observations.
+
+**1. Start with the observation-level identity:**
+
+```text
+Aᵢ = ŷᵢ − ȳ
+
+yᵢ − ȳ = Aᵢ + êᵢ
+```
+
+**2. Square both sides.** Use (a + b)² = a² + 2ab + b²:
+
+```text
+(yᵢ − ȳ)² = (Aᵢ + êᵢ)²
+           = Aᵢ² + 2Aᵢêᵢ + êᵢ²
+```
+
+**3. Add across observations:**
+
+```text
+Σ(yᵢ − ȳ)² = Σ[Aᵢ² + 2Aᵢêᵢ + êᵢ²]
+             = ΣAᵢ² + Σ(2Aᵢêᵢ) + Σêᵢ²
+             = ΣAᵢ² + 2ΣAᵢêᵢ + Σêᵢ²
+
+TSS = ESS + 2ΣAᵢêᵢ + SSR
+```
+
+We must show that the middle term equals zero.
+
+**4. Use the fitted line and the fact that it passes through the sample means:**
+
+```text
+ŷᵢ = β̂₀ + β̂₁xᵢ
+ȳ  = β̂₀ + β̂₁x̄
+
+Aᵢ = ŷᵢ − ȳ
+   = (β̂₀ + β̂₁xᵢ) − (β̂₀ + β̂₁x̄)
+   = β̂₀ + β̂₁xᵢ − β̂₀ − β̂₁x̄
+   = β̂₁xᵢ − β̂₁x̄
+   = β̂₁(xᵢ − x̄)
+```
+
+**5. Substitute into the cross-product sum:**
+
+```text
+ΣAᵢêᵢ = Σ[β̂₁(xᵢ − x̄)êᵢ]
+       = β̂₁Σ[(xᵢ − x̄)êᵢ]
+       = β̂₁Σ[xᵢêᵢ − x̄êᵢ]
+       = β̂₁[Σxᵢêᵢ − Σx̄êᵢ]
+       = β̂₁[Σxᵢêᵢ − x̄Σêᵢ]
+```
+
+The estimated slope and sample mean do not vary across observations, so they can move outside their respective sums.
+
+**6. Apply the two OLS first-order conditions from Chapter 1:**
+
+```text
+Σxᵢêᵢ = 0     and     Σêᵢ = 0
+
+ΣAᵢêᵢ = β̂₁[0 − x̄(0)]
+       = 0
+```
+
+**7. Return to the sum of squares:**
+
+```text
+TSS = ESS + 2(0) + SSR
+    = ESS + SSR
+```
+
+This is an algebraic consequence of OLS with an intercept, not an assumption about causation. It does not generally hold for arbitrary candidate lines.
+::::
+
+## R-squared: improvement over the benchmark
+
+Our fitted line leaves squared error of 3.60, compared with 148 for the mean-only benchmark. The fraction remaining is 3.60/148, or approximately 0.0243.
+
+**R-squared** subtracts that remaining fraction from one:
+
+<math display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>SSR</mi><mi>TSS</mi></mfrac><mo>=</mo><mfrac><mi>ESS</mi><mi>TSS</mi></mfrac></mrow></math>
+
+For our sample:
+
+```text
+R² = 1 − 3.60/148
+   ≈ 1 − 0.0243
+   ≈ 0.9757
+```
+
+Interpretation:
+
+> Relative to predicting the mean wage for everyone, the fitted regression reduces the sum of squared prediction errors by about 97.6% in this sample.
+
+Equivalently, the fitted regression accounts for about 97.6% of the sample variation in hourly wages around their mean.
+
+::: {.callout-warning title="Not a percentage accuracy score"}
+This does not mean that 97.6% of workers have correctly predicted wages, that every prediction is within 2.4% of the actual wage, or that schooling causes 97.6% of wage differences.
+
+These simulated data are deliberately tidy. Such a high R-squared is not an expectation for real wage regressions.
+:::
+
+### Why is it between zero and one?
+
+For in-sample OLS with an intercept and a nonconstant outcome:
+
+- SSR cannot be negative, because it is a sum of squares.
+- The mean-only line is one available candidate, so the minimized SSR cannot exceed TSS.
+
+Therefore R-squared lies between zero and one. Zero means no improvement over the mean-only benchmark. One means a perfect fit to every observation.
+
+If the outcome is constant, TSS is zero and this formula is undefined. Regressions without an intercept and out-of-sample fit measures require separate care; the interpretation and bounds above do not automatically apply.
+
+::: {.callout-note title="Check your understanding"}
+A regression has TSS = 200 and SSR = 50. Calculate ESS and R-squared. Interpret the result without saying “percent accurate.”
+:::
+
+::: {.callout-tip collapse="true" title="Check your answer"}
+ESS = 200 − 50 = 150. R-squared = 1 − 50/200 = 0.75. The fitted regression reduces squared error by 75% relative to predicting the sample mean, in the estimation sample.
+:::
+
+## Why raw SSR is not enough
+
+Convert the same wages from dollars to cents. Every residual becomes 100 times as large numerically, and every squared residual becomes 10,000 times as large. Both SSR and TSS are multiplied by 10,000. Their ratio, and therefore R-squared, remains unchanged.
+
+This does not make all comparisons of R-squared meaningful. Different outcomes, samples, and transformations can imply different questions. For example, wages and log wages are different outcomes: their R-squared values describe variation on different scales.
+
+## What fit cannot tell us
+
+| Question | Does high R-squared answer it? |
+|:---|:---|
+| Does the fitted line account for much of this sample's squared variation? | Yes: this is what the measure describes. |
+| Would changing schooling cause wages to change? | No: that requires a credible causal argument. |
+| Would another sample give a similar estimated slope? | Not by itself: we need sampling theory and measures of uncertainty. |
+| Will the line predict new workers well? | Not by itself: in-sample fit is not out-of-sample validation. |
+| Is a straight line an adequate description? | Not by itself: inspect the data and residual patterns. |
+
+A low R-squared also does not automatically make a slope economically unimportant. Individual outcomes can be difficult to predict even when a particular relationship matters.
+
+::: {.callout-tip title="Discuss with a partner"}
+One researcher says, “Our R-squared is 0.95, so our estimate must be causal.” Another says, “Our R-squared is 0.10, so our slope is not worth interpreting.” What information would you request before accepting either conclusion?
+:::
+
+## Reading Stata output
+
+For the five-worker data, run:
+
+```stata
+regress wage schooling
+```
+
+Find these entries in the **SS** column:
+
+| Stata row | Our notation | Value |
+|:---|:---|---:|
+| Model | ESS | 144.40 |
+| Residual | SSR | 3.60 |
+| Total | TSS | 148.00 |
+
+Also find **Number of obs = 5** and **R-squared ≈ 0.9757**.
+
+We leave adjusted R-squared, Root MSE, F-tests, standard errors, and p-values for later. You do not need to understand every entry at once.
+
+::: {.callout-note title="Optional verification in Stata"}
+Immediately after estimating the regression:
+
+```stata
+* Inspect stored regression results.
+display "ESS = " e(mss)
+display "SSR = " e(rss)
+display "TSS = " e(tss)
+display "R-squared = " e(r2)
+
+* Verify the two identities.
+display "ESS + SSR = " e(mss) + e(rss)
+display "1 - SSR/TSS = " 1 - e(rss)/e(tss)
+```
+
+Another estimation command can replace these stored results, so run these checks immediately after this regression.
+:::
+
+## Before the next class
+
+1. Verify the fitted deviation squared for worker 2. Explain why the squared pieces need not add up for an individual observation.
+2. A regression has TSS = 400 and SSR = 160. Calculate ESS and R-squared and interpret the result.
+3. Why can we not derive the decomposition simply by squaring the two pieces and omitting their cross-product? Explain why the sum of cross-products vanishes here.
+4. Convert wages from dollars to cents. How do the estimated slope, SSR, TSS, and R-squared change?
+5. Explain why SSR = 10 does not necessarily describe a more useful regression than SSR = 100.
+6. Rewrite: “Schooling explains 97.6% of wages, proving that schooling raises pay.” Specify the sample and the variation being described.
+
+::: {.chapter-close}
+**The essential idea:** R-squared measures how much OLS improves sample fit relative to predicting the mean. It summarizes one feature of the evidence—not the credibility of the entire empirical argument.
+:::
+
+## Looking ahead
+
+So far we have treated the observations as a fixed dataset. Next we ask where the sample came from and what its fitted line can tell us about a larger population. That takes us from sample arithmetic to the statistical model of regression.

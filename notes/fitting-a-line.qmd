@@ -652,3 +652,4 @@ In Lab 1, you will confirm that Stata produces the exact same slope ($1.90$), in
 ::: {.chapter-close}
 **The essential idea:** OLS is an optimization rule: find the line that minimizes squared residuals. Understanding the derivation gives you ownership over how the tool works before we examine what it means economically.
 :::
+
